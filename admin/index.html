@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script src="../chat-config.js"></script>
+<title>Shop Admin | ESP32 Engine</title>
+<style>
+:root{--ink:#17243a;--muted:#64748b;--blue:#2563eb;--blue-dark:#1747b8;--line:#e2e8f0;--page:#f7f9fc;--navy:#10233f;--green:#0f9f6e;--red:#dc2626}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);line-height:1.5}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(1000px,calc(100% - 32px));margin:0 auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header b{color:var(--navy);font-size:1.05rem}
+header small{color:var(--muted);display:block;font-size:.72rem;letter-spacing:.08em}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:.55rem 1rem;font-weight:700;cursor:pointer;font-size:.9rem}
+.btn:hover{border-color:#b7cdfb}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-dark)}
+.btn.danger{color:var(--red);border-color:#fecaca}
+.btn:disabled{opacity:.55;cursor:wait}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0}
+h1,h2{color:var(--navy);letter-spacing:-.02em}
+h2{font-size:1.2rem;margin-bottom:12px}
+p.sub{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+label{display:block;font-weight:650;font-size:.85rem;margin:12px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:#8db5ff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input{flex:1;min-width:180px}
+.item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#fff}
+.item img{width:52px;height:52px;object-fit:contain;background:#f2f6fc;border-radius:8px;flex:none}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t small{color:var(--muted)}
+.preview{width:120px;height:120px;object-fit:contain;background:#f2f6fc;border:1px solid var(--line);border-radius:10px;margin-top:8px;display:none}
+#status{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;font-size:.9rem;display:none;max-width:92%;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#status.err{background:var(--red)}
+#status.ok{background:var(--green)}
+.hidden{display:none!important}
+.tabs{display:flex;gap:6px;margin:24px 0 0}
+.tab{border:1px solid var(--line);background:#fff;border-radius:10px 10px 0 0;padding:.6rem 1.1rem;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:0}
+.tab[aria-selected=true]{color:var(--blue);background:#fff;box-shadow:0 2px 0 #fff;position:relative;z-index:1}
+#bulkPanel,#formPanel{margin-top:-1px;border-top-left-radius:0}
+.brow{display:grid;grid-template-columns:84px 1fr 36px;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#fff;align-items:start}
+.brow.bad{border-color:#fca5a5;background:#fff7f7}
+.brow .thumb{width:84px;height:84px;border:1px dashed #b7cdfb;border-radius:10px;background:#f2f6fc;display:grid;place-items:center;cursor:pointer;overflow:hidden;padding:0;color:var(--blue);font-size:.75rem;font-weight:700;text-align:center}
+.brow .thumb img{width:100%;height:100%;object-fit:contain}
+.brow .f{display:grid;grid-template-columns:2fr 1.3fr .8fr;gap:8px}
+.brow .f .full{grid-column:1/-1}
+.brow input,.brow textarea{margin:0;padding:.5rem .65rem;font-size:.9rem}
+.brow .x{border:0;background:transparent;color:var(--red);font-size:1.5rem;line-height:1;cursor:pointer;border-radius:8px;height:36px}
+.brow .x:hover{background:#fee2e2}
+.bfoot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:16px -22px -22px;padding:14px 22px;border-radius:0 0 16px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bfoot .grow{flex:1;color:var(--muted);font-size:.88rem;min-width:140px}
+@media(max-width:560px){.brow{grid-template-columns:64px 1fr 32px}.brow .thumb{width:64px;height:64px}.brow .f{grid-template-columns:1fr 1fr}.brow .f .nm{grid-column:1/-1}}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+
+.tab .dot{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--red);color:#fff;font-size:.72rem;line-height:20px;text-align:center}
+#msgPanel{margin-top:-1px;border-top-left-radius:0;padding:0;overflow:hidden}
+.mlogin{padding:22px}
+.mwrap{display:grid;grid-template-columns:300px 1fr;height:min(620px,78vh)}
+.mlist{border-right:1px solid var(--line);overflow-y:auto}
+.mi{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:block;width:100%;text-align:left;background:#fff;border-left:0;border-top:0;border-right:0}
+.mi:hover{background:#f4f8ff}.mi.sel{background:#eaf1ff}
+.mi b{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}
+.mi b span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi small{display:block;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi.unread b::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none;margin-top:5px}
+.mi .tm{color:var(--muted);font-weight:500;font-size:.72rem;flex:none}
+.mpane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.mtop{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.mtop .t{flex:1;min-width:0}.mtop .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mtop .t small{color:var(--muted)}
+.mback{display:none}
+.mmsgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--page)}
+.bub{max-width:80%;padding:9px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:.93rem;background:#fff;border:1px solid var(--line);align-self:flex-start}
+.bub.me{align-self:flex-end;background:var(--blue);border-color:var(--blue);color:#fff}
+.bub small{display:block;font-size:.68rem;opacity:.65;margin-top:2px}
+.msend{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.mempty{margin:auto;color:var(--muted);text-align:center;padding:30px}
+@media(max-width:700px){.mwrap{grid-template-columns:1fr}.mlist{border:0}.mwrap.open .mlist{display:none}.mwrap:not(.open) .mpane{display:none}.mback{display:inline-block}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><b>Shop Admin</b><small>ESP32 ENGINE</small></div>
+  <div style="display:flex;gap:8px"><a class="btn" href="../">View shop</a><button class="btn hidden" id="logout">Log out</button></div>
+</div></header>
+
+<div class="wrap">
+  <!-- LOGIN -->
+  <section class="panel" id="login">
+    <h2>Connect to GitHub</h2>
+    <p class="sub">This page saves products by committing to your GitHub repository. Paste a fine-grained personal access token that has <b>Contents: Read and write</b> access to this one repository. It is stored only in this browser.</p>
+    <div class="row">
+      <div><label for="owner">GitHub username / organisation</label><input id="owner" autocomplete="off"></div>
+      <div><label for="repo">Repository name</label><input id="repo" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div><label for="branch">Branch</label><input id="branch" value="main" autocomplete="off"></div>
+      <div><label for="token">Access token</label><input id="token" type="password" placeholder="github_pat_..." autocomplete="off"></div>
+    </div>
+    <div class="bar"><button class="btn primary" id="connect">Connect</button></div>
+  </section>
+
+  <!-- MAIN -->
+  <div id="app" class="hidden">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabOne" aria-selected="true" type="button">Add one product</button>
+      <button class="tab" role="tab" id="tabMany" aria-selected="false" type="button">Add multiple products</button>
+      <button class="tab" role="tab" id="tabMsg" aria-selected="false" type="button">Messages<span class="dot hidden" id="msgDot">0</span></button>
+    </div>
+    <section class="panel hidden" id="bulkPanel">
+      <h2>Add multiple products</h2>
+      <div id="bRows"></div>
+      <button class="btn" id="bAdd" type="button" style="width:100%;margin-top:12px;border-style:dashed">+ Add another row</button>
+      <input id="bRowFile" type="file" accept="image/*" class="hidden">
+      <div class="bfoot">
+        <span class="grow" id="bInfo"></span>
+        <button class="btn" id="bClear" type="button">Clear all</button>
+        <button class="btn primary" id="bPublish" type="button">Publish</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="msgPanel">
+      <div class="mlogin" id="mLogin">
+        <h2>Customer messages</h2>
+        <p class="sub" id="mNote">Sign in with the seller account you created in Firebase (Authentication &rarr; Users) to read and answer customer chats.</p>
+        <div class="row">
+          <div><label for="mEmail">Email</label><input id="mEmail" type="email" autocomplete="username"></div>
+          <div><label for="mPass">Password</label><input id="mPass" type="password" autocomplete="current-password"></div>
+        </div>
+        <div class="bar"><button class="btn primary" id="mSignIn" type="button">Sign in</button></div>
+      </div>
+      <div class="mwrap hidden" id="mWrap">
+        <div class="mlist" id="mList"></div>
+        <div class="mpane" id="mPane"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="formPanel">
+      <h2 id="formTitle">Add a new product</h2>
+      <form id="form">
+        <label for="name">Product name</label><input id="name" required>
+        <div class="row">
+          <div><label for="cat">Category</label><input id="cat" list="cats" required placeholder="e.g. Sensors"><datalist id="cats"></datalist></div>
+          <div><label for="price">Price (Rs, before markup)</label><input id="price" type="number" min="0" step="1" value="0"><div class="hint" id="priceHint"></div></div>
+        </div>
+        <label for="desc">Short description</label><textarea id="desc" rows="3"></textarea>
+        <label for="img">Product image</label>
+        <input id="img" type="file" accept="image/*">
+        <div class="hint">Optional. Resized automatically to 800px max. Leave empty to keep the current image.</div>
+        <img class="preview" id="preview" alt="">
+        <div class="bar">
+          <button class="btn primary" id="save" type="submit">Add product</button>
+          <button class="btn hidden" id="cancel" type="button">Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Products <span id="count" style="color:var(--muted);font-weight:500"></span></h2>
+      <div class="toolbar"><input id="find" type="search" placeholder="Search products..."></div>
+      <div id="list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Shop settings</h2>
+      <div class="row">
+        <div><label for="seller">Seller name</label><input id="seller"></div>
+        <div><label for="city">City</label><input id="city"></div>
+      </div>
+      <label for="markup">Markup (Rs added to every price)</label><input id="markup" type="number" min="0" step="1">
+      <div class="bar"><button class="btn primary" id="saveSettings">Save settings</button></div>
+    </section>
+  </div>
+</div>
+<div id="status" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const API = "https://api.github.com";
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+let cfg = null, data = null, editingId = null, pendingImage = null;
+
+/* ---------- helpers ---------- */
+function say(msg, kind, ms) {
+  const s = $("#status"); s.textContent = msg; s.className = kind || ""; s.style.display = "block";
+  clearTimeout(say.t); if (ms) say.t = setTimeout(() => s.style.display = "none", ms);
+}
+function b64encode(str) { const b = new TextEncoder().encode(str); let s = ""; b.forEach(c => s += String.fromCharCode(c)); return btoa(s); }
+function b64decode(b64) { const bin = atob(b64.replace(/\n/g, "")); const bytes = Uint8Array.from(bin, c => c.charCodeAt(0)); return new TextDecoder().decode(bytes); }
+async function gh(path, opts = {}) {
+  const r = await fetch(API + "/repos/" + cfg.owner + "/" + cfg.repo + path, {
+    ...opts,
+    headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + cfg.token, "Content-Type": "application/json", ...(opts.headers || {}) }
+  });
+  if (r.status === 404 && opts.allow404) return null;
+  if (!r.ok) {
+    let m = r.status + ""; try { m = (await r.json()).message || m; } catch (e) {}
+    if (r.status === 401) m = "Token rejected. Check that it is correct and has not expired.";
+    if (r.status === 403 || r.status === 404) m += " (check the token has Contents: Read and write on this repository)";
+    throw new Error(m);
+  }
+  return r.json();
+}
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+async function getFile(path) {
+  return gh("/contents/" + enc(path) + "?ref=" + encodeURIComponent(cfg.branch) + "&t=" + Date.now(), { allow404: true, cache: "no-store" });
+}
+async function imageExists(file) { try { return !!(await getFile("images/" + file)); } catch (e) { return false; } }
+async function pool(items, n, fn) { /* run fn over items with at most n in flight */
+  const out = new Array(items.length); let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); } }));
+  return out;
+}
+/* Commit any number of files (add / change / delete) as ONE commit using the Git Data API.
+   files: [{path, b64 | text | remove:true}] */
+async function commitFiles(files, message, onProgress) {
+  const ref = await gh("/git/ref/heads/" + enc(cfg.branch));
+  const parent = ref.object.sha;
+  const base = await gh("/git/commits/" + parent);
+  let done = 0;
+  const entries = await pool(files, 4, async f => {
+    if (f.remove) return { path: f.path, mode: "100644", type: "blob", sha: null };
+    const blob = await gh("/git/blobs", { method: "POST", body: JSON.stringify(f.b64 ? { content: f.b64, encoding: "base64" } : { content: f.text, encoding: "utf-8" }) });
+    if (onProgress) onProgress(++done, files.length);
+    return { path: f.path, mode: "100644", type: "blob", sha: blob.sha };
+  });
+  const tree = await gh("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: base.tree.sha, tree: entries }) });
+  const commit = await gh("/git/commits", { method: "POST", body: JSON.stringify({ message, tree: tree.sha, parents: [parent] }) });
+  await gh("/git/refs/heads/" + enc(cfg.branch), { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
+}
+const productsFile = () => ({ path: "products.json", text: JSON.stringify(data, null, 2) + "\n" });
+function uniqueImage(base, ext, taken) {
+  let n = base + "." + ext, i = 2;
+  while (taken.has(n)) n = base + "-" + (i++) + "." + ext;
+  return n;
+}
+async function loadData() {
+  const f = await getFile("products.json");
+  if (!f) throw new Error("products.json was not found in the repository root on branch “" + cfg.branch + "”.");
+  data = JSON.parse(b64decode(f.content));
+  data.settings = data.settings || {}; data.products = data.products || [];
+}
+function resizeImage(file, max = 800) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => {
+        URL.revokeObjectURL(url);
+        if (!b) return reject(new Error("Could not process image"));
+        const ext = b.type === "image/webp" ? "webp" : "png"; /* WebP is ~5-8x smaller than PNG */
+        const fr = new FileReader(); fr.onload = () => resolve({ b64: fr.result.split(",")[1], url: fr.result, ext }); fr.readAsDataURL(b);
+      }, "image/webp", 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("“" + file.name + "” is not a valid image")); };
+    img.src = url;
+  });
+}
+
+/* ---------- login ---------- */
+function guessRepo() {
+  const h = location.hostname, parts = location.pathname.split("/").filter(Boolean);
+  if (h.endsWith(".github.io")) {
+    const owner = h.replace(".github.io", "");
+    const repo = parts.length > 1 && parts[parts.length - 1] !== "" && parts[0] !== "admin" ? parts[0] : owner + ".github.io";
+    return { owner, repo };
+  }
+  return { owner: "", repo: "" };
+}
+function showLogin() { $("#login").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#logout").classList.add("hidden"); }
+async function enter() {
+  say("Loading products…");
+  try { await loadData(); } catch (e) { say(e.message, "err"); showLogin(); return; }
+  $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#logout").classList.remove("hidden");
+  $("#seller").value = data.settings.seller || ""; $("#city").value = data.settings.city || ""; $("#markup").value = data.settings.markup || 0;
+  render(); updateHint(); say("Connected", "ok", 1500);
+  if (CC.databaseURL && fb && fb.refreshToken && !msgsStarted) startMessages();
+}
+$("#connect").onclick = () => {
+  cfg = { owner: $("#owner").value.trim(), repo: $("#repo").value.trim(), branch: $("#branch").value.trim() || "main", token: $("#token").value.trim() };
+  if (!cfg.owner || !cfg.repo || !cfg.token) return say("Fill in username, repository and token.", "err", 3000);
+  localStorage.setItem("shopAdminCfg", JSON.stringify(cfg));
+  enter();
+};
+$("#logout").onclick = () => { localStorage.removeItem("shopAdminCfg"); location.reload(); };
+
+/* ---------- render ---------- */
+function render() {
+  const q = $("#find").value.trim().toLowerCase();
+  $("#count").textContent = "(" + data.products.length + ")";
+  $("#cats").replaceChildren(...[...new Set(data.products.map(p => p.cat))].map(c => { const o = document.createElement("option"); o.value = c; return o; }));
+  const box = $("#list"); box.replaceChildren();
+  const shown = data.products.filter(p => (p.name + " " + p.cat).toLowerCase().includes(q)).slice().reverse();
+  if (!shown.length) { const p = document.createElement("p"); p.className = "sub"; p.textContent = "No products found."; box.append(p); }
+  shown.forEach(p => {
+    const row = document.createElement("div"); row.className = "item";
+    const img = new Image(); img.alt = ""; img.src = "../images/" + p.image; img.onerror = () => { img.style.visibility = "hidden"; };
+    const t = document.createElement("div"); t.className = "t";
+    const b = document.createElement("b"); b.textContent = p.name;
+    const s = document.createElement("small"); s.textContent = p.cat + " · " + (p.price > 0 ? "Rs " + p.price : "Price on request");
+    t.append(b, s);
+    const e = document.createElement("button"); e.className = "btn"; e.textContent = "Edit"; e.onclick = () => startEdit(p.id);
+    const d = document.createElement("button"); d.className = "btn danger"; d.textContent = "Delete"; d.onclick = () => del(p.id);
+    row.append(img, t, e, d); box.append(row);
+  });
+}
+$("#find").oninput = render;
+function updateHint() {
+  const pr = Number($("#price").value) || 0, mk = Number(data.settings.markup) || 0;
+  $("#priceHint").textContent = pr > 0 ? "Customers will see Rs " + (pr + mk) + " (markup Rs " + mk + " included). Use 0 for “Price on request”." : "0 = “Price on request” (cannot be added to cart).";
+}
+$("#price").oninput = updateHint;
+
+/* ---------- form ---------- */
+function resetForm() {
+  editingId = null; pendingImage = null; $("#form").reset(); $("#preview").style.display = "none";
+  $("#formTitle").textContent = "Add a new product"; $("#save").textContent = "Add product"; $("#cancel").classList.add("hidden"); updateHint();
+}
+$("#cancel").onclick = resetForm;
+function startEdit(id) {
+  const p = data.products.find(x => x.id === id); if (!p) return;
+  editingId = id; pendingImage = null;
+  $("#name").value = p.name; $("#cat").value = p.cat; $("#price").value = p.price; $("#desc").value = p.desc || "";
+  const pv = $("#preview"); pv.src = "../images/" + p.image; pv.style.display = "block";
+  $("#formTitle").textContent = "Edit product"; $("#save").textContent = "Save changes"; $("#cancel").classList.remove("hidden");
+  updateHint(); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("#img").onchange = async e => {
+  const f = e.target.files[0]; if (!f) { pendingImage = null; return; }
+  try { pendingImage = await resizeImage(f); const pv = $("#preview"); pv.src = pendingImage.url; pv.style.display = "block"; }
+  catch (err) { pendingImage = null; say(err.message, "err", 3500); }
+};
+$("#form").onsubmit = async e => {
+  e.preventDefault();
+  const btn = $("#save"); btn.disabled = true;
+  try {
+    await loadData(); // always start from the latest version
+    const name = $("#name").value.trim(), cat = $("#cat").value.trim();
+    const price = Math.max(0, Math.round(Number($("#price").value) || 0)), desc = $("#desc").value.trim();
+    let item = editingId ? data.products.find(x => x.id === editingId) : null;
+    if (editingId && !item) throw new Error("That product no longer exists.");
+    const oldImage = item ? item.image : null, files = [];
+    let image = oldImage || "";
+    if (pendingImage) {
+      const taken = new Set(data.products.filter(p => p !== item).map(p => p.image));
+      image = uniqueImage(slug(name) || "product", pendingImage.ext, taken);
+      files.push({ path: "images/" + image, b64: pendingImage.b64 });
+    }
+    if (item) Object.assign(item, { name, cat, price, desc, image });
+    else data.products.push({ id: data.products.reduce((m, p) => Math.max(m, p.id), 0) + 1, name, cat, price, image, desc });
+    if (oldImage && oldImage !== image && !data.products.some(p => p.image === oldImage) && await imageExists(oldImage)) files.push({ path: "images/" + oldImage, remove: true });
+    files.push(productsFile());
+    say("Saving…");
+    await commitFiles(files, (item ? "Update product: " : "Add product: ") + name);
+    resetForm(); render();
+    say("Saved! The live site updates in about a minute.", "ok", 5000);
+  } catch (err) { say("Error: " + err.message, "err", 7000); }
+  btn.disabled = false;
+};
+async function del(id) {
+  const p = data.products.find(x => x.id === id);
+  if (!p || !confirm("Delete “" + p.name + "”?")) return;
+  try {
+    await loadData();
+    data.products = data.products.filter(x => x.id !== id);
+    const files = [productsFile()];
+    if (p.image && !data.products.some(x => x.image === p.image) && await imageExists(p.image)) files.push({ path: "images/" + p.image, remove: true });
+    say("Deleting…"); await commitFiles(files, "Delete product: " + p.name);
+    if (editingId === id) resetForm();
+    render(); say("Deleted" + (files.length > 1 ? " (image removed too)" : "") + ". The live site updates in about a minute.", "ok", 5000);
+  } catch (err) { say("Error: " + err.message, "err", 7000); }
+}
+$("#saveSettings").onclick = async () => {
+  try {
+    await loadData();
+    data.settings = { seller: $("#seller").value.trim(), city: $("#city").value.trim(), markup: Math.max(0, Number($("#markup").value) || 0) };
+    say("Saving…"); await commitFiles([productsFile()], "Update shop settings"); updateHint(); render();
+    say("Settings saved.", "ok", 4000);
+  } catch (err) { say("Error: " + err.message, "err", 7000); }
+};
+
+
+/* ---------- tabs ---------- */
+function showTab(which) { /* "one" | "many" | "msg" */
+  if (which === true) which = "many"; if (which === false) which = "one";
+  $("#tabOne").setAttribute("aria-selected", String(which === "one")); $("#tabMany").setAttribute("aria-selected", String(which === "many")); $("#tabMsg").setAttribute("aria-selected", String(which === "msg"));
+  $("#formPanel").classList.toggle("hidden", which !== "one"); $("#bulkPanel").classList.toggle("hidden", which !== "many"); $("#msgPanel").classList.toggle("hidden", which !== "msg");
+  if (which === "msg") startMessages();
+}
+$("#tabOne").onclick = () => showTab("one");
+$("#tabMany").onclick = () => showTab("many");
+$("#tabMsg").onclick = () => showTab("msg");
+
+/* ---------- bulk add ---------- */
+const MAX_ROWS = 100;
+let bulk = [], rowImgTarget = null;
+const newRow = () => ({ name: "", cat: "", price: 0, desc: "", img: null });
+const isEmpty = r => !r.name.trim() && !r.cat.trim() && !r.desc.trim() && !r.img && !r.price;
+const filled = () => bulk.filter(r => !isEmpty(r));
+function updateInfo() {
+  const f = filled(), imgs = f.filter(r => r.img).length;
+  $("#bInfo").textContent = f.length + (f.length === 1 ? " product" : " products") + " · " + imgs + " with images";
+  $("#bPublish").disabled = !f.length;
+  $("#bPublish").textContent = f.length ? "Publish " + f.length + (f.length === 1 ? " product" : " products") : "Publish";
+}
+function resetBulk() { bulk = [newRow(), newRow(), newRow()]; renderBulk(); }
+
+function renderBulk() {
+  const frag = document.createDocumentFragment();
+  bulk.forEach(r => {
+    const row = document.createElement("div"); row.className = "brow" + (r.bad ? " bad" : "");
+    const th = document.createElement("button"); th.type = "button"; th.className = "thumb"; th.title = "Choose image";
+    if (r.img) { const im = new Image(); im.alt = ""; im.src = r.img.url; th.append(im); } else th.textContent = "+ image";
+    th.onclick = () => { rowImgTarget = r; $("#bRowFile").value = ""; $("#bRowFile").click(); };
+    const f = document.createElement("div"); f.className = "f";
+    const mk = (tag, cls, ph, val, key, type) => {
+      const x = document.createElement(tag); x.className = cls; x.placeholder = ph; x.setAttribute("aria-label", ph); x.value = val;
+      if (type) { x.type = type; x.min = 0; x.step = 1; }
+      if (tag === "textarea") x.rows = 2;
+      if (key === "cat") x.setAttribute("list", "cats");
+      x.oninput = () => { r[key] = type ? Math.max(0, Math.round(Number(x.value) || 0)) : x.value; r.bad = false; row.classList.remove("bad"); updateInfo(); };
+      return x;
+    };
+    f.append(mk("input", "nm", "Product name *", r.name, "name"), mk("input", "", "Category *", r.cat, "cat"), mk("input", "", "Price (Rs)", r.price, "price", "number"), mk("textarea", "full", "Short description (optional)", r.desc, "desc"));
+    const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", "Remove row");
+    x.onclick = () => { bulk = bulk.filter(b => b !== r); if (!bulk.length) bulk.push(newRow()); renderBulk(); };
+    row.append(th, f, x); frag.append(row);
+  });
+  $("#bRows").replaceChildren(frag);
+  updateInfo();
+}
+$("#bAdd").onclick = () => {
+  if (bulk.length >= MAX_ROWS) return say("Up to " + MAX_ROWS + " products per batch.", "err", 3500);
+  bulk.push(newRow()); renderBulk();
+  const last = $("#bRows").lastElementChild; if (last) { last.querySelector("input.nm").focus(); last.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+};
+$("#bRowFile").onchange = async e => {
+  const f = e.target.files[0], r = rowImgTarget; if (!f || !r) return;
+  try {
+    r.img = await resizeImage(f);
+    if (!r.name.trim()) { const t = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim(); r.name = t.charAt(0).toUpperCase() + t.slice(1); }
+    renderBulk();
+  } catch (err) { say(err.message, "err", 4000); }
+};
+$("#bClear").onclick = () => { if (filled().length && !confirm("Clear all rows?")) return; resetBulk(); };
+
+$("#bPublish").onclick = async () => {
+  const rows = filled(); if (!rows.length) return;
+  bulk.forEach(r => { r.bad = !isEmpty(r) && (!r.name.trim() || !r.cat.trim()); });
+  if (bulk.some(r => r.bad)) { renderBulk(); const el = document.querySelector(".brow.bad"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); return say("Every product needs a name and a category.", "err", 5000); }
+  const btn = $("#bPublish"); btn.disabled = true;
+  try {
+    await loadData();
+    const have = new Set(data.products.map(p => p.name.trim().toLowerCase()));
+    const dupes = rows.filter(r => have.has(r.name.trim().toLowerCase())).length;
+    if (dupes && !confirm(dupes + " product name" + (dupes === 1 ? " already exists" : "s already exist") + " in the shop. Add anyway?")) { updateInfo(); return; }
+    const taken = new Set(data.products.map(p => p.image).filter(Boolean)), files = [];
+    let id = data.products.reduce((m, p) => Math.max(m, p.id), 0);
+    rows.forEach(r => {
+      let image = "";
+      if (r.img) { image = uniqueImage(slug(r.name) || "product", r.img.ext, taken); taken.add(image); files.push({ path: "images/" + image, b64: r.img.b64 }); }
+      data.products.push({ id: ++id, name: r.name.trim(), cat: r.cat.trim(), price: Math.max(0, Math.round(Number(r.price) || 0)), image, desc: (r.desc || "").trim() });
+    });
+    files.push(productsFile());
+    const n = rows.length;
+    say("Publishing " + n + " products…");
+    await commitFiles(files, "Add " + n + " product" + (n === 1 ? "" : "s"), (d, t) => say("Uploading " + d + "/" + t + "…"));
+    resetBulk(); render();
+    say(n + " product" + (n === 1 ? "" : "s") + " published! The live site updates in about a minute.", "ok", 6000);
+  } catch (err) { say("Error: " + err.message, "err", 8000); }
+  updateInfo();
+};
+resetBulk();
+
+/* ---------- customer messages (Firebase Realtime Database) ---------- */
+const CC = window.CHAT_CONFIG || {}, DB = (CC.databaseURL || "").replace(/\/$/, "");
+let fb = null, tree = {}, es = null, selChat = null, msgsStarted = false, firstLoad = true, refreshT = null;
+try { fb = JSON.parse(localStorage.getItem("shopChatAuth") || "null"); } catch (e) { fb = null; }
+let seen = {}; try { seen = JSON.parse(localStorage.getItem("shopAdminSeen") || "{}"); } catch (e) { seen = {}; }
+const saveSeen = () => { try { localStorage.setItem("shopAdminSeen", JSON.stringify(seen)); } catch (e) {} };
+const mel = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+const baseTitle = document.title;
+
+function mSetNote(t, err) { const n = $("#mNote"); n.textContent = t; n.style.color = err ? "var(--red)" : ""; }
+async function fbAuth(url, body, form) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": form ? "application/x-www-form-urlencoded" : "application/json" }, body });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.error && j.error.message) || ("Error " + r.status));
+  return j;
+}
+function keepAuth(j) {
+  fb = { email: fb && fb.email || j.email || "", idToken: j.idToken || j.id_token, refreshToken: j.refreshToken || j.refresh_token, exp: Date.now() + (Number(j.expiresIn || j.expires_in) || 3600) * 1000 };
+  try { localStorage.setItem("shopChatAuth", JSON.stringify(fb)); } catch (e) {}
+  clearTimeout(refreshT); refreshT = setTimeout(() => refreshToken().then(openStream).catch(() => {}), Math.max(30000, fb.exp - Date.now() - 300000));
+}
+async function refreshToken() {
+  const j = await fbAuth("https://securetoken.googleapis.com/v1/token?key=" + encodeURIComponent(CC.apiKey), "grant_type=refresh_token&refresh_token=" + encodeURIComponent(fb.refreshToken), true);
+  keepAuth(j);
+}
+async function mSignIn() {
+  const email = $("#mEmail").value.trim(), pw = $("#mPass").value;
+  if (!email || !pw) return mSetNote("Enter the email and password.", true);
+  $("#mSignIn").disabled = true;
+  try {
+    const j = await fbAuth("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + encodeURIComponent(CC.apiKey), JSON.stringify({ email, password: pw, returnSecureToken: true }));
+    fb = { email }; keepAuth(j); $("#mPass").value = ""; enterMessages();
+  } catch (e) { mSetNote("Sign-in failed: " + e.message, true); }
+  $("#mSignIn").disabled = false;
+}
+$("#mSignIn").onclick = mSignIn;
+$("#mPass").onkeydown = e => { if (e.key === "Enter") mSignIn(); };
+
+function startMessages() {
+  if (!CC.databaseURL || !CC.apiKey) { $("#mLogin").classList.remove("hidden"); $("#mWrap").classList.add("hidden"); mSetNote("Live chat is not set up yet. Add your Firebase databaseURL and apiKey to chat-config.js (see CHAT-SETUP.md).", true); $("#mSignIn").disabled = true; return; }
+  if (msgsStarted) { renderMsgs(); return; }
+  if (fb && fb.refreshToken) { if (fb.email) $("#mEmail").value = fb.email; refreshToken().then(enterMessages).catch(() => { $("#mLogin").classList.remove("hidden"); }); }
+}
+function enterMessages() {
+  msgsStarted = true; $("#mLogin").classList.add("hidden"); $("#mWrap").classList.remove("hidden"); openStream();
+}
+function openStream() {
+  if (es) es.close(); tree = {};
+  es = new EventSource(DB + "/chats.json?auth=" + encodeURIComponent(fb.idToken));
+  const onEv = merge => e => {
+    let d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    tree = setPath(tree, d.path, d.data, merge); onChange();
+  };
+  es.addEventListener("put", onEv(false)); es.addEventListener("patch", onEv(true));
+  es.addEventListener("auth_revoked", () => { refreshToken().then(openStream).catch(() => { signOutMsgs("Session expired. Please sign in again."); }); });
+  es.addEventListener("cancel", () => { signOutMsgs("Access denied. Check that your Firebase rules allow this email (see CHAT-SETUP.md)."); });
+}
+function signOutMsgs(note) {
+  if (es) es.close(); msgsStarted = false; fb = null; try { localStorage.removeItem("shopChatAuth"); } catch (e) {}
+  $("#mWrap").classList.add("hidden"); $("#mLogin").classList.remove("hidden"); mSetNote(note || "Signed out.", !!note);
+}
+function setPath(obj, path, val, merge) {
+  const parts = path.split("/").filter(Boolean);
+  if (!parts.length) return merge ? Object.assign(obj || {}, val || {}) : (val || {});
+  let o = obj; for (let i = 0; i < parts.length - 1; i++) { if (typeof o[parts[i]] !== "object" || !o[parts[i]]) o[parts[i]] = {}; o = o[parts[i]]; }
+  const k = parts[parts.length - 1];
+  if (merge) o[k] = Object.assign(o[k] || {}, val || {}); else if (val === null) delete o[k]; else o[k] = val;
+  return obj;
+}
+const metaOf = id => (tree[id] && tree[id].meta) || {};
+const isUnread = id => { const m = metaOf(id); return m.lastFrom === "user" && (m.last || 0) > (seen[id] || 0); };
+const unreadTotal = () => Object.keys(tree).filter(isUnread).length;
+let lastNotified = 0;
+function onChange() {
+  const ids = Object.keys(tree), newest = ids.reduce((m, id) => Math.max(m, metaOf(id).lastFrom === "user" ? (metaOf(id).last || 0) : 0), 0);
+  if (!firstLoad && newest > lastNotified) beep();
+  lastNotified = Math.max(lastNotified, newest); firstLoad = false;
+  renderMsgs();
+}
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value = 880; g.gain.setValueAtTime(.15, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .4); o.start(); o.stop(a.currentTime + .4); } catch (e) {} }
+const fmtT = t => { if (!t) return ""; const d = new Date(t), n = new Date(); return d.toDateString() === n.toDateString() ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString("en-GB"); };
+
+function renderMsgs() {
+  if (selChat && tree[selChat] && !$("#msgPanel").classList.contains("hidden") && (seen[selChat] || 0) < (metaOf(selChat).last || 0)) { seen[selChat] = metaOf(selChat).last; saveSeen(); }
+  const u = unreadTotal(), dot = $("#msgDot");
+  dot.textContent = u; dot.classList.toggle("hidden", !u);
+  document.title = (u ? "(" + u + ") " : "") + baseTitle;
+  if (!msgsStarted) return;
+  const list = $("#mList"), had = list.scrollTop; list.replaceChildren();
+  const ids = Object.keys(tree).filter(id => tree[id] && tree[id].msgs).sort((a, b) => (metaOf(b).last || 0) - (metaOf(a).last || 0));
+  if (!ids.length) list.append(mel("p", "mempty", "No customer messages yet."));
+  ids.forEach(id => {
+    const m = metaOf(id), b = mel("button", "mi" + (id === selChat ? " sel" : "") + (isUnread(id) ? " unread" : "")); b.type = "button";
+    const t = mel("b"); t.append(mel("span", "n", (m.kind === "order" ? "🛒 " : "") + (m.name ? m.name + " · " : "") + (m.title || "Chat")), mel("span", "tm", fmtT(m.last)));
+    b.append(t, mel("small", "", (m.lastFrom === "admin" ? "You: " : "") + (m.lastText || "")));
+    b.onclick = () => { selChat = id; seen[id] = Date.now() > (m.last || 0) ? Date.now() : (m.last || 0); saveSeen(); $("#mWrap").classList.add("open"); renderMsgs(); };
+    list.append(b);
+  });
+  list.scrollTop = had;
+  drawPane();
+}
+let paneFor = null, draft = {};
+function drawPane() {
+  const pane = $("#mPane"), id = selChat;
+  if (!id || !tree[id]) { paneFor = null; pane.replaceChildren(mel("p", "mempty", "Select a chat to read and reply.")); return; }
+  const m = metaOf(id), had = pane.contains(document.activeElement) && document.activeElement.tagName === "INPUT";
+  const msgs = Object.keys(tree[id].msgs || {}).map(k => Object.assign({ k }, tree[id].msgs[k])).filter(x => x && x.text).sort((a, b) => (a.t || 0) - (b.t || 0));
+  if (!$("#msgPanel").classList.contains("hidden") && (seen[id] || 0) < (m.last || 0)) { seen[id] = m.last; saveSeen(); }
+  const top = mel("div", "mtop"), back = mel("button", "btn mback", "‹"), t = mel("div", "t");
+  back.type = "button"; back.onclick = () => { selChat = null; $("#mWrap").classList.remove("open"); renderMsgs(); };
+  t.append(mel("b", "", (m.name ? m.name + " · " : "") + (m.title || "Chat")), mel("small", "", m.sub || ""));
+  const del = mel("button", "btn danger", "Delete"); del.type = "button";
+  del.onclick = async () => { if (!confirm("Delete this whole conversation for good?")) return; try { await fetch(DB + "/chats/" + id + ".json?auth=" + encodeURIComponent(fb.idToken), { method: "DELETE" }); selChat = null; $("#mWrap").classList.remove("open"); } catch (e) { say("Could not delete", "err", 3000); } };
+  top.append(back, t, del);
+  const box = mel("div", "mmsgs");
+  msgs.forEach(x => { const d = mel("div", "bub" + (x.from === "admin" ? " me" : ""), x.text); d.append(mel("small", "", fmtT(x.t))); box.append(d); });
+  const form = mel("form", "msend"), inp = mel("input"), go = mel("button", "btn primary", "Reply");
+  inp.placeholder = "Type your reply"; inp.setAttribute("aria-label", "Reply"); go.type = "submit"; inp.value = draft[id] || ""; inp.oninput = () => { draft[id] = inp.value; };
+  form.onsubmit = async e => {
+    e.preventDefault(); const text = inp.value.trim(); if (!text) return; go.disabled = true;
+    const now = Date.now(), k = now.toString(36) + Math.random().toString(36).slice(2, 7), au = "?auth=" + encodeURIComponent(fb.idToken);
+    try {
+      let r = await fetch(DB + "/chats/" + id + "/msgs/" + k + ".json" + au, { method: "PUT", body: JSON.stringify({ from: "admin", text: text.slice(0, 2000), t: now }) });
+      if (!r.ok) throw new Error(r.status);
+      r = await fetch(DB + "/chats/" + id + "/meta.json" + au, { method: "PATCH", body: JSON.stringify({ last: now, lastText: text.slice(0, 120), lastFrom: "admin" }) });
+      if (!r.ok) throw new Error(r.status);
+      draft[id] = ""; seen[id] = now; saveSeen();
+    } catch (err) { say("Reply not sent (" + err.message + "). Check your Firebase rules.", "err", 5000); }
+    go.disabled = false;
+  };
+  form.append(inp, go);
+  pane.replaceChildren(top, box, form); box.scrollTop = box.scrollHeight;
+  if (had || paneFor !== id) inp.focus(); paneFor = id;
+}
+
+/* ---------- start ---------- */
+(function init() {
+  const g = guessRepo();
+  $("#owner").value = g.owner; $("#repo").value = g.repo;
+  try { cfg = JSON.parse(localStorage.getItem("shopAdminCfg") || "null"); } catch (e) { cfg = null; }
+  if (cfg && cfg.token) { $("#owner").value = cfg.owner; $("#repo").value = cfg.repo; $("#branch").value = cfg.branch; enter(); }
+})();
+</script>
+</body>
+</html>
