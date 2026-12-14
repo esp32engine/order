@@ -11,7 +11,8 @@
       "cat": "microcontroller",
       "price": 1150,
       "image": "esp32-classic.webp",
-      "desc": "a low-cost, low-power system-on-a-chip (SoC) microcontroller with integrated 2.4 GHz Wi-Fi and dual-mode Bluetooth (Classic and BLE)"
+      "desc": "a low-cost, low-power system-on-a-chip (SoC) microcontroller with integrated 2.4 GHz Wi-Fi and dual-mode Bluetooth (Classic and BLE)",
+      "link": "https://esp32engine.com/guides/what-is-esp32.html"
     },
     {
       "id": 2,
