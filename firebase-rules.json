@@ -1,0 +1,25 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "chats": {
+      ".read": "auth != null && auth.token.email === 'ayeshabhatti6655@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'ayeshabhatti6655@gmail.com'",
+      "$cid": {
+        ".read": "$cid.matches(/^v[a-z0-9]{20}_.+/) || (auth != null && $cid.beginsWith(auth.uid + '_'))",
+        ".write": "$cid.matches(/^v[a-z0-9]{20}_.+/) || (auth != null && $cid.beginsWith(auth.uid + '_'))",
+        "msgs": {
+          "$mid": {
+            ".validate": "newData.hasChildren(['from','text','t']) && newData.child('text').isString() && newData.child('text').val().length <= 2000 && (!newData.hasChild('img') || (newData.child('img').isString() && newData.child('img').val().length <= 400000 && newData.child('img').val().beginsWith('data:image/')))"
+          }
+        }
+      }
+    },
+    "userthreads": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
