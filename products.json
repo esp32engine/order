@@ -20,7 +20,8 @@
       "cat": "buttons and switches",
       "price": 100,
       "image": "momentary-tactile-dip-push-button-switch-quantity-10.webp",
-      "desc": "a small, momentary electrical switch that completes a circuit when pressed and gives a physical \"click\" or haptic bump as feedback"
+      "desc": "a small, momentary electrical switch that completes a circuit when pressed and gives a physical \"click\" or haptic bump as feedback",
+      "link": "https://esp32engine.com/guides/blink-led-esp32.html"
     },
     {
       "id": 3,
