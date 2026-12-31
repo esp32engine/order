@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Shop Admin | ESP32 ENGINE</title>
 <script src="../chat-config.js"></script>
+<title>Shop Admin | ESP32 Engine</title>
 <style>
-:root{--ink:#17243a;--muted:#64748b;--blue:#2563eb;--blue-dark:#1747b8;--line:#e2e8f0;--page:#f7f9fc;--navy:#10233f;--green:#0f9f6e;--red:#dc2626;--amber:#d97706;}
+:root{--ink:#17243a;--muted:#64748b;--blue:#2563eb;--blue-dark:#1747b8;--line:#e2e8f0;--page:#f7f9fc;--navy:#10233f;--green:#0f9f6e;--red:#dc2626}
 *{box-sizing:border-box;margin:0}
 body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);line-height:1.5}
 button,input,select,textarea{font:inherit}
-.wrap{width:min(1100px,calc(100% - 32px));margin:0 auto}
+.wrap{width:min(1000px,calc(100% - 32px));margin:0 auto}
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header .wrap{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 header b{color:var(--navy);font-size:1.05rem}
@@ -22,11 +22,8 @@ header small{color:var(--muted);display:block;font-size:.72rem;letter-spacing:.0
 .btn.primary:hover{background:var(--blue-dark)}
 .btn.danger{color:var(--red);border-color:#fecaca}
 .btn:disabled{opacity:.55;cursor:wait}
-.btn.advanced-toggle{background:#fff;color:var(--amber);border-color:#d97706;padding:.4rem .8rem;font-size:.8rem;margin-left:8px}
-.btn.advanced-toggle:hover{border-color:#b56a0f}
-.btn.advanced-toggle.active{background:var(--amber);color:#fff;border-color:#b56a0f}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0}
-.h1,h2{color:var(--navy);letter-spacing:-.02em}
+h1,h2{color:var(--navy);letter-spacing:-.02em}
 h2{font-size:1.2rem;margin-bottom:12px}
 p.sub{color:var(--muted);font-size:.9rem;margin-bottom:14px}
 label{display:block;font-weight:650;font-size:.85rem;margin:12px 0 4px}
@@ -46,7 +43,6 @@ input:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:#8db5ff}
 #status{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;font-size:.9rem;display:none;max-width:92%;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 #status.err{background:var(--red)}
 #status.ok{background:var(--green)}
-#status.adv{background:var(--amber);color:#1a1a1a}
 .hidden{display:none!important}
 .tabs{display:flex;gap:6px;margin:24px 0 0}
 .tab{border:1px solid var(--line);background:#fff;border-radius:10px 10px 0 0;padding:.6rem 1.1rem;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:0}
@@ -89,55 +85,12 @@ input:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:#8db5ff}
 .msend{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .mempty{margin:auto;color:var(--muted);text-align:center;padding:30px}
 @media(max-width:700px){.mwrap{grid-template-columns:1fr}.mlist{border:0}.mwrap.open .mlist{display:none}.mwrap:not(.open) .mpane{display:none}.mback{display:inline-block}}
-
-.sidebar{width:260px;flex-shrink:0}
-.sidebar-header{padding:16px 20px;border-bottom:1px solid var(--line)}
-.sidebar-header h3{font-size:1rem;color:var(--navy);margin:0}
-.sidebar-nav{padding:12px 0}
-.sidebar-nav a{display:block;padding:8px 20px;color:var(--muted);text-decoration:none;font-size:.85rem;border-radius:6px;margin:4px 12px}
-.sidebar-nav a:hover{background:#f4f8ff;color:var(--ink)}
-.sidebar-nav a.active{background:var(--page);color:var(--navy)}
-.sidebar-nav a i{margin-right:6px}
-.content{flex:1;min-width:0;padding:0 24px}
-
-/* Advanced mode panels */
-.adv-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;display:none}
-.adv-panel.active{display:block}
-.adv-panel h3{color:var(--navy);font-size:1rem;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.adv-panel .sub{color:var(--muted);font-size:.85rem;margin-bottom:12px}
-
-/* File tree */
-.file-tree{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px;max-height:400px;overflow-y:auto;font-size:.75rem;line-height:1.4}
-.file-tree .folder{color:var(--blue);cursor:pointer}
-.file-tree .file{cursor:pointer;color:var(--ink)}
-.file-tree .file:hover{color:var(--navy)}
-.file-tree .file.code{color:var(--darkgreen)}
-.file-tree .folder-open > .file-tree-indicator{transform:rotate(90deg)}
-.file-tree-indicator{display:inline-block;width:10px;height:10px;margin-right:4px;border:2px solid var(--muted);border-left:0;border-bottom:0;transition:transform .2s}
-.file-tree .folder-open > .file-tree-indicator{transform:rotate(90deg)}
-
-/* Code editor */
-.code-editor{background:#1e1e1e;color:#d4d4d4;border:1px solid var(--line);border-radius:8px;padding:12px;font-family: "Fira Code", "Consolas", monospace;font-size:.75rem;line-height:1.4;white-space:pre;overflow:hidden;min-height:200px}
-.code-editor:focus{outline:none;box-shadow:0 0 0 2px #264f7c}
-
-/* Modal */
-.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center}
-.modal.active{display:flex}
-.modal-content{background:#fff;border-radius:8px;padding:24px;max-width:600px;width:90%;margin:20px;position:relative}
-.modal-close{position:absolute;top:12px;right:12px;width:24px;height:24px;background:transparent;border:none;cursor:pointer;font-size:1.5rem;color:var(--muted)}
-.modal-close:hover{color:var(--red)}
-
-@media(max-width:768px){.sidebar{display:none}.content{margin-left:0}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div><b>Shop Admin</b><small>ESP32 ENGINE</small></div>
-  <div style="display:flex;gap:8px">
-    <a class="btn" href="../">View shop</a>
-    <button class="btn hidden" id="logout">Log out</button>
-    <button class="btn advanced-toggle" id="advToggle" title="Toggle Advanced Mode">Adv</button>
-  </div>
+  <div style="display:flex;gap:8px"><a class="btn" href="../">View shop</a><button class="btn hidden" id="logout">Log out</button></div>
 </div></header>
 
 <div class="wrap">
@@ -163,20 +116,6 @@ input:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:#8db5ff}
       <button class="tab" role="tab" id="tabMany" aria-selected="false" type="button">Add multiple products</button>
       <button class="tab" role="tab" id="tabMsg" aria-selected="false" type="button">Messages<span class="dot hidden" id="msgDot">0</span></button>
     </div>
-
-    <!-- Sidebar for Advanced Mode -->
-    <div class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <h3>Advanced Mode</h3>
-      </div>
-      <div class="sidebar-nav">
-        <a href="#" data-panel="files" class="active"><i class="material-icons">folder</i> Files</a>
-        <a href="#" data-panel="code" class=""><i class="material-icons">code</i> Code</a>
-        <a href="#" data-panel="images" class=""><i class="material-icons">image</i> Images</a>
-        <a href="#" data-panel="settings" class=""><i class="material-icons">settings</i> Settings</a>
-      </div>
-    </div>
-
     <section class="panel hidden" id="bulkPanel">
       <h2>Add multiple products</h2>
       <div id="bRows"></div>
@@ -220,7 +159,7 @@ input:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:#8db5ff}
         <img class="preview" id="preview" alt="">
         <label for="link">Website link</label>
         <input id="link" type="text" inputmode="url" placeholder="https://yourwebsite.com/product" autocomplete="off">
-        <div class="hint">Optional. Shows a "Visit website" button under this product in the shop.</div>
+        <div class="hint">Optional. Shows a “Visit website” button under this product in the shop.</div>
         <div class="bar">
           <button class="btn primary" id="save" type="submit">Add product</button>
           <button class="btn hidden" id="cancel" type="button">Cancel edit</button>
@@ -244,418 +183,455 @@ input:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:#8db5ff}
       <div class="bar"><button class="btn primary" id="saveSettings">Save settings</button></div>
     </section>
   </div>
+</div>
+<div id="status" role="status"></div>
 
-  <!-- Advanced Mode Panels -->
+<script>
+const $ = s => document.querySelector(s);
+const API = "https://api.github.com";
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+let cfg = null, data = null, editingId = null, pendingImage = null;
 
-  <!-- File Browser Panel -->
-  <section class="adv-panel" id="filesPanel">
-    <h3>File Browser</h3>
-    <div class="toolbar" style="margin-bottom:12px;">
-      <input type="text" id="searchFiles" placeholder="Search files..." style="width:300px;margin-right:8px;">
-      <button class="btn" id="newFile" style="padding:.4rem .6rem;font-size:.8rem;">New File</button>
-      <button class="btn" id="newFolder" style="padding:.4rem .6rem;font-size:.8rem;">New Folder</button>
-    </div>
-    <div class="file-tree" id="fileTree">
-      <span style="color:var(--muted)">Loading...</span>
-    </div>
-  </section>
-
-  <!-- Code Editor Panel -->
-  <section class="adv-panel" id="codePanel" style="display:none;">
-    <h3>Code Editor (products.json)</h3>
-    <p class="sub">Edit your products data directly. Changes will be committed to your GitHub repository.</p>
-    <textarea class="code-editor" id="codeEditor" rows="10" placeholder="Loading products.json..."></textarea>
-    <div class="toolbar" style="margin-top:12px;justify-content:flex-start;">
-      <button class="btn" id="saveCode">Save Changes</button>
-      <button class="btn danger" id="reloadCode">Reload</button>
-      <span class="hint" id="codeHint" style="margin-left:12px;font-size:.75rem;color:var(--muted);"></span>
-    </div>
-  </section>
-
-  <!-- Image Manager Panel -->
-  <section class="adv-panel" id="imagesPanel" style="display:none;">
-    <h3>Image Manager</h3>
-    <p class="sub">Manage product images in the repository.</p>
-    <div class="row" style="grid-template-columns:1fr 1fr;margin-top:12px;">
-      <div>
-        <label>Upload Image</label>
-        <input type="file" id="uploadImage" accept="image/*" style="margin:6px 0;">
-        <div id="uploadStatus" class="hint" style="margin-top:6px;"></div>
-      </div>
-      <div>
-        <label>Delete Image</label>
-        <input type="text" id="deleteImage" placeholder="Image filename (e.g. product1.png)" style="width:100%;margin:6px 0;padding:.5rem;">
-        <button class="btn danger" id="deleteImageBtn" style="width:100%;padding:.4rem .6rem;font-size:.8rem;">Delete</button>
-      </div>
-    </div>
-    <div id="imageGallery" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;"></div>
-  </section>
-
-  <!-- Git Operations Panel -->
-  <section class="adv-panel" id="gitPanel" style="display:none;">
-    <h3>Git Operations</h3>
-    <p class="sub">Commit and push changes to your repository.</p>
-    <textarea class="code-editor" id="gitCommands" rows="4" placeholder="git status\ngit add .\ngit commit -m 'message'\ngit push" style="width:100%;margin:8px 0;font-family:inherit;font-size:.8rem;"></textarea>
-    <div class="toolbar" style="margin-top:12px;justify-content:flex-start;">
-      <button class="btn primary" id="runGit">Run</button>
-      <button class="btn" id="stopGit">Stop</button>
-      <span class="hint" id="gitHint" style="margin-left:12px;font-size:.75rem;color:var(--muted);"></span>
-    </div>
-  </section>
-
-  <style>
-    .material-icons{font-family:'Material Icons';font-weight:normal;font-style:normal;display:inline-block;width:1em;height:1em;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-spacing:normal;direction:ltr;-webkit-font-smoothing:antialiased;font-size:24px}
-  </style>
-
-  <script>
-    // ==========================================
-    // CONFIGURATION & STATE
-    // ==========================================
-    const $ = s => document.querySelector(s);
-    const API = "https://api.github.com";
-    const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    let cfg = null, data = null, editingId = null, pendingImage = null;
-    let advancedMode = false;
-    let currentFilePath = null;
-    let gitProcess = null;
-
-    // ==========================================
-    // ADVANCED MODE TOGGLE
-    // ==========================================
-    $("#advToggle").onclick = () => {
-      advancedMode = !advancedMode;
-      $("#advToggle").classList.toggle("active", advancedMode);
-      $("#sidebar").classList.toggle("advanced", advancedMode);
-      $("#app").classList.toggle("advanced", advancedMode);
-
-      // Show/hide advanced panels
-      const panels = ["filesPanel", "codePanel", "imagesPanel", "gitPanel"];
-      panels.forEach(p => $(`#${p}`).classList.toggle("active", advancedMode));
-
-      if (advancedMode) {
-        say("Advanced Mode enabled", "adv", 1500);
-        loadFileTree();
-      } else {
-        say("Advanced Mode disabled", "err", 1500);
-      }
+/* ---------- helpers ---------- */
+function say(msg, kind, ms) {
+  const s = $("#status"); s.textContent = msg; s.className = kind || ""; s.style.display = "block";
+  clearTimeout(say.t); if (ms) say.t = setTimeout(() => s.style.display = "none", ms);
+}
+function b64encode(str) { const b = new TextEncoder().encode(str); let s = ""; b.forEach(c => s += String.fromCharCode(c)); return btoa(s); }
+function b64decode(b64) { const bin = atob(b64.replace(/\n/g, "")); const bytes = Uint8Array.from(bin, c => c.charCodeAt(0)); return new TextDecoder().decode(bytes); }
+async function gh(path, opts = {}) {
+  const r = await fetch(API + "/repos/" + cfg.owner + "/" + cfg.repo + path, {
+    ...opts,
+    headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + cfg.token, "Content-Type": "application/json", ...(opts.headers || {}) }
+  });
+  if (r.status === 404 && opts.allow404) return null;
+  if (!r.ok) {
+    let m = r.status + ""; try { m = (await r.json()).message || m; } catch (e) {}
+    if (r.status === 401) m = "Token rejected. Check that it is correct and has not expired.";
+    if (r.status === 403 || r.status === 404) m += " (check the token has Contents: Read and write on this repository)";
+    throw new Error(m);
+  }
+  return r.json();
+}
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+async function getFile(path) {
+  return gh("/contents/" + enc(path) + "?ref=" + encodeURIComponent(cfg.branch) + "&t=" + Date.now(), { allow404: true, cache: "no-store" });
+}
+async function imageExists(file) { try { return !!(await getFile("images/" + file)); } catch (e) { return false; } }
+async function pool(items, n, fn) { /* run fn over items with at most n in flight */
+  const out = new Array(items.length); let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); } }));
+  return out;
+}
+/* Commit any number of files (add / change / delete) as ONE commit using the Git Data API.
+   files: [{path, b64 | text | remove:true}] */
+async function commitFiles(files, message, onProgress) {
+  const ref = await gh("/git/ref/heads/" + enc(cfg.branch));
+  const parent = ref.object.sha;
+  const base = await gh("/git/commits/" + parent);
+  let done = 0;
+  const entries = await pool(files, 4, async f => {
+    if (f.remove) return { path: f.path, mode: "100644", type: "blob", sha: null };
+    const blob = await gh("/git/blobs", { method: "POST", body: JSON.stringify(f.b64 ? { content: f.b64, encoding: "base64" } : { content: f.text, encoding: "utf-8" }) });
+    if (onProgress) onProgress(++done, files.length);
+    return { path: f.path, mode: "100644", type: "blob", sha: blob.sha };
+  });
+  const tree = await gh("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: base.tree.sha, tree: entries }) });
+  const commit = await gh("/git/commits", { method: "POST", body: JSON.stringify({ message, tree: tree.sha, parents: [parent] }) });
+  await gh("/git/refs/heads/" + enc(cfg.branch), { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
+}
+const productsFile = () => ({ path: "products.json", text: JSON.stringify(data, null, 2) + "\n" });
+function uniqueImage(base, ext, taken) {
+  let n = base + "." + ext, i = 2;
+  while (taken.has(n)) n = base + "-" + (i++) + "." + ext;
+  return n;
+}
+async function loadData() {
+  const f = await getFile("products.json");
+  if (!f) throw new Error("products.json was not found in the repository root on branch “" + cfg.branch + "”.");
+  data = JSON.parse(b64decode(f.content));
+  data.settings = data.settings || {}; data.products = data.products || [];
+}
+function resizeImage(file, max = 800) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => {
+        URL.revokeObjectURL(url);
+        if (!b) return reject(new Error("Could not process image"));
+        const ext = b.type === "image/webp" ? "webp" : "png"; /* WebP is ~5-8x smaller than PNG */
+        const fr = new FileReader(); fr.onload = () => resolve({ b64: fr.result.split(",")[1], url: fr.result, ext }); fr.readAsDataURL(b);
+      }, "image/webp", 0.85);
     };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("“" + file.name + "” is not a valid image")); };
+    img.src = url;
+  });
+}
 
-    // ==========================================
-    // LOGIN & DATA LOADING
-    // ==========================================
-    function guessRepo() {
-      const h = location.hostname, parts = location.pathname.split("/").filter(Boolean);
-      if (h.endsWith(".github.io")) {
-        const owner = h.replace(".github.io", "");
-        const repo = parts.length > 1 && parts[parts.length - 1] !== "" && parts[0] !== "admin" ? parts[0] : owner + ".github.io";
-        return { owner, repo };
-      }
-      return { owner: "", repo: "" };
+/* ---------- login ---------- */
+function guessRepo() {
+  const h = location.hostname, parts = location.pathname.split("/").filter(Boolean);
+  if (h.endsWith(".github.io")) {
+    const owner = h.replace(".github.io", "");
+    const repo = parts.length > 1 && parts[parts.length - 1] !== "" && parts[0] !== "admin" ? parts[0] : owner + ".github.io";
+    return { owner, repo };
+  }
+  return { owner: "", repo: "" };
+}
+function showLogin() { $("#login").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#logout").classList.add("hidden"); }
+async function enter() {
+  say("Loading products…");
+  try { await loadData(); } catch (e) { say(e.message, "err"); showLogin(); return; }
+  $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#logout").classList.remove("hidden");
+  $("#seller").value = data.settings.seller || ""; $("#city").value = data.settings.city || ""; $("#markup").value = data.settings.markup || 0;
+  render(); updateHint(); say("Connected", "ok", 1500);
+  if (CC.databaseURL && fb && fb.refreshToken && !msgsStarted) startMessages();
+}
+$("#connect").onclick = () => {
+  cfg = { owner: $("#owner").value.trim(), repo: $("#repo").value.trim(), branch: $("#branch").value.trim() || "main", token: $("#token").value.trim() };
+  if (!cfg.owner || !cfg.repo || !cfg.token) return say("Fill in username, repository and token.", "err", 3000);
+  localStorage.setItem("shopAdminCfg", JSON.stringify(cfg));
+  enter();
+};
+$("#logout").onclick = () => { localStorage.removeItem("shopAdminCfg"); location.reload(); };
+
+/* ---------- render ---------- */
+function render() {
+  const q = $("#find").value.trim().toLowerCase();
+  $("#count").textContent = "(" + data.products.length + ")";
+  $("#cats").replaceChildren(...[...new Set(data.products.map(p => p.cat))].map(c => { const o = document.createElement("option"); o.value = c; return o; }));
+  const box = $("#list"); box.replaceChildren();
+  const shown = data.products.filter(p => (p.name + " " + p.cat).toLowerCase().includes(q)).slice().reverse();
+  if (!shown.length) { const p = document.createElement("p"); p.className = "sub"; p.textContent = "No products found."; box.append(p); }
+  shown.forEach(p => {
+    const row = document.createElement("div"); row.className = "item";
+    const img = new Image(); img.alt = ""; img.src = "../images/" + p.image; img.onerror = () => { img.style.visibility = "hidden"; };
+    const t = document.createElement("div"); t.className = "t";
+    const b = document.createElement("b"); b.textContent = p.name;
+    const s = document.createElement("small"); s.textContent = p.cat + " · " + (p.price > 0 ? "Rs " + p.price : "Price on request");
+    t.append(b, s);
+    const e = document.createElement("button"); e.className = "btn"; e.textContent = "Edit"; e.onclick = () => startEdit(p.id);
+    const d = document.createElement("button"); d.className = "btn danger"; d.textContent = "Delete"; d.onclick = () => del(p.id);
+    row.append(img, t, e, d); box.append(row);
+  });
+}
+$("#find").oninput = render;
+function updateHint() {
+  const pr = Number($("#price").value) || 0, mk = Number(data.settings.markup) || 0;
+  $("#priceHint").textContent = pr > 0 ? "Customers will see Rs " + (pr + mk) + " (markup Rs " + mk + " included). Use 0 for “Price on request”." : "0 = “Price on request” (cannot be added to cart).";
+}
+$("#price").oninput = updateHint;
+
+/* ---------- form ---------- */
+function resetForm() {
+  editingId = null; pendingImage = null; $("#form").reset(); $("#preview").style.display = "none";
+  $("#formTitle").textContent = "Add a new product"; $("#save").textContent = "Add product"; $("#cancel").classList.add("hidden"); updateHint();
+}
+$("#cancel").onclick = resetForm;
+function startEdit(id) {
+  const p = data.products.find(x => x.id === id); if (!p) return;
+  editingId = id; pendingImage = null;
+  $("#name").value = p.name; $("#cat").value = p.cat; $("#price").value = p.price; $("#desc").value = p.desc || ""; $("#link").value = p.link || "";
+  const pv = $("#preview"); pv.src = "../images/" + p.image; pv.style.display = "block";
+  $("#formTitle").textContent = "Edit product"; $("#save").textContent = "Save changes"; $("#cancel").classList.remove("hidden");
+  updateHint(); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("#img").onchange = async e => {
+  const f = e.target.files[0]; if (!f) { pendingImage = null; return; }
+  try { pendingImage = await resizeImage(f); const pv = $("#preview"); pv.src = pendingImage.url; pv.style.display = "block"; }
+  catch (err) { pendingImage = null; say(err.message, "err", 3500); }
+};
+$("#form").onsubmit = async e => {
+  e.preventDefault();
+  const btn = $("#save"); btn.disabled = true;
+  try {
+    await loadData(); // always start from the latest version
+    const name = $("#name").value.trim(), cat = $("#cat").value.trim();
+    const price = Math.max(0, Math.round(Number($("#price").value) || 0)), desc = $("#desc").value.trim(), link = normLink($("#link").value);
+    let item = editingId ? data.products.find(x => x.id === editingId) : null;
+    if (editingId && !item) throw new Error("That product no longer exists.");
+    const oldImage = item ? item.image : null, files = [];
+    let image = oldImage || "";
+    if (pendingImage) {
+      const taken = new Set(data.products.filter(p => p !== item).map(p => p.image));
+      image = uniqueImage(slug(name) || "product", pendingImage.ext, taken);
+      files.push({ path: "images/" + image, b64: pendingImage.b64 });
     }
-    function showLogin() { $("#login").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#logout").classList.add("hidden"); }
-    async function enter() {
-      say("Loading products…");
-      try { await loadData(); } catch (e) { say(e.message, "err"); showLogin(); return; }
-      $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#logout").classList.remove("hidden");
-      $("#seller").value = data.settings.seller || ""; $("#city").value = data.settings.city || ""; $("#markup").value = data.settings.markup || 0;
-      render(); updateHint(); say("Connected", "ok", 1500);
-      if (CC.databaseURL && fb && fb.refreshToken && !msgsStarted) startMessages();
-    }
-    $("#connect").onclick = () => {
-      cfg = { owner: $("#owner").value.trim(), repo: $("#repo").value.trim(), branch: $("#branch").value.trim() || "main", token: $("#token").value.trim() };
-      if (!cfg.owner || !cfg.repo || !cfg.token) return say("Fill in username, repository and token.", "err", 3000);
-      localStorage.setItem("shopAdminCfg", JSON.stringify(cfg));
-      enter();
+    if (item) { Object.assign(item, { name, cat, price, desc, image }); if (link) item.link = link; else delete item.link; }
+    else data.products.push({ id: data.products.reduce((m, p) => Math.max(m, p.id), 0) + 1, name, cat, price, image, desc, ...(link ? { link } : {}) });
+    if (oldImage && oldImage !== image && !data.products.some(p => p.image === oldImage) && await imageExists(oldImage)) files.push({ path: "images/" + oldImage, remove: true });
+    files.push(productsFile());
+    say("Saving…");
+    await commitFiles(files, (item ? "Update product: " : "Add product: ") + name);
+    resetForm(); render();
+    say("Saved! The live site updates in about a minute.", "ok", 5000);
+  } catch (err) { say("Error: " + err.message, "err", 7000); }
+  btn.disabled = false;
+};
+async function del(id) {
+  const p = data.products.find(x => x.id === id);
+  if (!p || !confirm("Delete “" + p.name + "”?")) return;
+  try {
+    await loadData();
+    data.products = data.products.filter(x => x.id !== id);
+    const files = [productsFile()];
+    if (p.image && !data.products.some(x => x.image === p.image) && await imageExists(p.image)) files.push({ path: "images/" + p.image, remove: true });
+    say("Deleting…"); await commitFiles(files, "Delete product: " + p.name);
+    if (editingId === id) resetForm();
+    render(); say("Deleted" + (files.length > 1 ? " (image removed too)" : "") + ". The live site updates in about a minute.", "ok", 5000);
+  } catch (err) { say("Error: " + err.message, "err", 7000); }
+}
+$("#saveSettings").onclick = async () => {
+  try {
+    await loadData();
+    data.settings = { seller: $("#seller").value.trim(), city: $("#city").value.trim(), markup: Math.max(0, Number($("#markup").value) || 0) };
+    say("Saving…"); await commitFiles([productsFile()], "Update shop settings"); updateHint(); render();
+    say("Settings saved.", "ok", 4000);
+  } catch (err) { say("Error: " + err.message, "err", 7000); }
+};
+
+
+/* ---------- tabs ---------- */
+function showTab(which) { /* "one" | "many" | "msg" */
+  if (which === true) which = "many"; if (which === false) which = "one";
+  $("#tabOne").setAttribute("aria-selected", String(which === "one")); $("#tabMany").setAttribute("aria-selected", String(which === "many")); $("#tabMsg").setAttribute("aria-selected", String(which === "msg"));
+  $("#formPanel").classList.toggle("hidden", which !== "one"); $("#bulkPanel").classList.toggle("hidden", which !== "many"); $("#msgPanel").classList.toggle("hidden", which !== "msg");
+  if (which === "msg") startMessages();
+}
+$("#tabOne").onclick = () => showTab("one");
+$("#tabMany").onclick = () => showTab("many");
+$("#tabMsg").onclick = () => showTab("msg");
+
+/* ---------- bulk add ---------- */
+const MAX_ROWS = 100;
+let bulk = [], rowImgTarget = null;
+const normLink = v => { v = String(v || "").trim(); if (!v) return ""; if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = "https://" + v; let u; try { u = new URL(v); } catch (e) { throw new Error("The website link is not valid: " + v); } if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".")) throw new Error("The website link must start with http:// or https:// : " + v); return u.href; };
+const newRow = () => ({ name: "", cat: "", price: 0, desc: "", link: "", img: null });
+const isEmpty = r => !r.name.trim() && !r.cat.trim() && !r.desc.trim() && !(r.link || "").trim() && !r.img && !r.price;
+const filled = () => bulk.filter(r => !isEmpty(r));
+function updateInfo() {
+  const f = filled(), imgs = f.filter(r => r.img).length;
+  $("#bInfo").textContent = f.length + (f.length === 1 ? " product" : " products") + " · " + imgs + " with images";
+  $("#bPublish").disabled = !f.length;
+  $("#bPublish").textContent = f.length ? "Publish " + f.length + (f.length === 1 ? " product" : " products") : "Publish";
+}
+function resetBulk() { bulk = [newRow(), newRow(), newRow()]; renderBulk(); }
+
+function renderBulk() {
+  const frag = document.createDocumentFragment();
+  bulk.forEach(r => {
+    const row = document.createElement("div"); row.className = "brow" + (r.bad ? " bad" : "");
+    const th = document.createElement("button"); th.type = "button"; th.className = "thumb"; th.title = "Choose image";
+    if (r.img) { const im = new Image(); im.alt = ""; im.src = r.img.url; th.append(im); } else th.textContent = "+ image";
+    th.onclick = () => { rowImgTarget = r; $("#bRowFile").value = ""; $("#bRowFile").click(); };
+    const f = document.createElement("div"); f.className = "f";
+    const mk = (tag, cls, ph, val, key, type) => {
+      const x = document.createElement(tag); x.className = cls; x.placeholder = ph; x.setAttribute("aria-label", ph); x.value = val;
+      if (type) { x.type = type; x.min = 0; x.step = 1; }
+      if (tag === "textarea") x.rows = 2;
+      if (key === "cat") x.setAttribute("list", "cats");
+      x.oninput = () => { r[key] = type ? Math.max(0, Math.round(Number(x.value) || 0)) : x.value; r.bad = false; row.classList.remove("bad"); updateInfo(); };
+      return x;
     };
-    $("#logout").onclick = () => { localStorage.removeItem("shopAdminCfg"); location.reload(); };
+    f.append(mk("input", "nm", "Product name *", r.name, "name"), mk("input", "", "Category *", r.cat, "cat"), mk("input", "", "Price (Rs)", r.price, "price", "number"), mk("textarea", "full", "Short description (optional)", r.desc, "desc"), mk("input", "full", "Website link (optional) https://…", r.link || "", "link"));
+    const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", "Remove row");
+    x.onclick = () => { bulk = bulk.filter(b => b !== r); if (!bulk.length) bulk.push(newRow()); renderBulk(); };
+    row.append(th, f, x); frag.append(row);
+  });
+  $("#bRows").replaceChildren(frag);
+  updateInfo();
+}
+$("#bAdd").onclick = () => {
+  if (bulk.length >= MAX_ROWS) return say("Up to " + MAX_ROWS + " products per batch.", "err", 3500);
+  bulk.push(newRow()); renderBulk();
+  const last = $("#bRows").lastElementChild; if (last) { last.querySelector("input.nm").focus(); last.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+};
+$("#bRowFile").onchange = async e => {
+  const f = e.target.files[0], r = rowImgTarget; if (!f || !r) return;
+  try {
+    r.img = await resizeImage(f);
+    if (!r.name.trim()) { const t = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim(); r.name = t.charAt(0).toUpperCase() + t.slice(1); }
+    renderBulk();
+  } catch (err) { say(err.message, "err", 4000); }
+};
+$("#bClear").onclick = () => { if (filled().length && !confirm("Clear all rows?")) return; resetBulk(); };
 
-    async function loadData() {
-      const f = await getFile("products.json");
-      if (!f) throw new Error("products.json was not found in the repository root on branch “" + cfg.branch + "”.");
-      data = JSON.parse(b64decode(f.content));
-      data.settings = data.settings || {}; data.products = data.products || [];
-    }
+$("#bPublish").onclick = async () => {
+  const rows = filled(); if (!rows.length) return;
+  bulk.forEach(r => { r.bad = !isEmpty(r) && (!r.name.trim() || !r.cat.trim()); });
+  if (bulk.some(r => r.bad)) { renderBulk(); const el = document.querySelector(".brow.bad"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); return say("Every product needs a name and a category.", "err", 5000); }
+  try { rows.forEach(r => { r.link = normLink(r.link); }); } catch (err) { return say(err.message, "err", 5000); }
+  const btn = $("#bPublish"); btn.disabled = true;
+  try {
+    await loadData();
+    const have = new Set(data.products.map(p => p.name.trim().toLowerCase()));
+    const dupes = rows.filter(r => have.has(r.name.trim().toLowerCase())).length;
+    if (dupes && !confirm(dupes + " product name" + (dupes === 1 ? " already exists" : "s already exist") + " in the shop. Add anyway?")) { updateInfo(); return; }
+    const taken = new Set(data.products.map(p => p.image).filter(Boolean)), files = [];
+    let id = data.products.reduce((m, p) => Math.max(m, p.id), 0);
+    rows.forEach(r => {
+      let image = "";
+      if (r.img) { image = uniqueImage(slug(r.name) || "product", r.img.ext, taken); taken.add(image); files.push({ path: "images/" + image, b64: r.img.b64 }); }
+      data.products.push({ id: ++id, name: r.name.trim(), cat: r.cat.trim(), price: Math.max(0, Math.round(Number(r.price) || 0)), image, desc: (r.desc || "").trim(), ...(r.link && r.link.trim() ? { link: r.link.trim() } : {}) });
+    });
+    files.push(productsFile());
+    const n = rows.length;
+    say("Publishing " + n + " products…");
+    await commitFiles(files, "Add " + n + " product" + (n === 1 ? "" : "s"), (d, t) => say("Uploading " + d + "/" + t + "…"));
+    resetBulk(); render();
+    say(n + " product" + (n === 1 ? "" : "s") + " published! The live site updates in about a minute.", "ok", 6000);
+  } catch (err) { say("Error: " + err.message, "err", 8000); }
+  updateInfo();
+};
+resetBulk();
 
-    // ==========================================
-    // FILE BROWSER / FILE TREE
-    // ==========================================
-    async function loadFileTree() {
-      try {
-        const contents = await gh("/contents/", { allow404: true });
-        if (!contents) return $("#fileTree").innerHTML = "<span style='color:var(--muted)'>Could not load repository contents</span>";
+/* ---------- customer messages (Firebase Realtime Database) ---------- */
+const CC = window.CHAT_CONFIG || {}, DB = (CC.databaseURL || "").replace(/\/$/, "");
+let fb = null, tree = {}, es = null, selChat = null, msgsStarted = false, firstLoad = true, refreshT = null;
+try { fb = JSON.parse(localStorage.getItem("shopChatAuth") || "null"); } catch (e) { fb = null; }
+let seen = {}; try { seen = JSON.parse(localStorage.getItem("shopAdminSeen") || "{}"); } catch (e) { seen = {}; }
+const saveSeen = () => { try { localStorage.setItem("shopAdminSeen", JSON.stringify(seen)); } catch (e) {} };
+const mel = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+const baseTitle = document.title;
 
-        let html = `<div class="file-tree-indicator"></div>root`;
-        const buildTree = (items, indent = 0) => {
-          items.forEach(item => {
-            const name = item.name;
-            const isDir = item.type === "dir";
-            const ext = name.split(".").pop();
-            const hasExt = name.includes(".");
+function mSetNote(t, err) { const n = $("#mNote"); n.textContent = t; n.style.color = err ? "var(--red)" : ""; }
+async function fbAuth(url, body, form) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": form ? "application/x-www-form-urlencoded" : "application/json" }, body });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.error && j.error.message) || ("Error " + r.status));
+  return j;
+}
+function keepAuth(j) {
+  fb = { email: fb && fb.email || j.email || "", idToken: j.idToken || j.id_token, refreshToken: j.refreshToken || j.refresh_token, exp: Date.now() + (Number(j.expiresIn || j.expires_in) || 3600) * 1000 };
+  try { localStorage.setItem("shopChatAuth", JSON.stringify(fb)); } catch (e) {}
+  clearTimeout(refreshT); refreshT = setTimeout(() => refreshToken().then(openStream).catch(() => {}), Math.max(30000, fb.exp - Date.now() - 300000));
+}
+async function refreshToken() {
+  const j = await fbAuth("https://securetoken.googleapis.com/v1/token?key=" + encodeURIComponent(CC.apiKey), "grant_type=refresh_token&refresh_token=" + encodeURIComponent(fb.refreshToken), true);
+  keepAuth(j);
+}
+async function mSignIn() {
+  const email = $("#mEmail").value.trim(), pw = $("#mPass").value;
+  if (!email || !pw) return mSetNote("Enter the email and password.", true);
+  $("#mSignIn").disabled = true;
+  try {
+    const j = await fbAuth("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + encodeURIComponent(CC.apiKey), JSON.stringify({ email, password: pw, returnSecureToken: true }));
+    fb = { email }; keepAuth(j); $("#mPass").value = ""; enterMessages();
+  } catch (e) { mSetNote("Sign-in failed: " + e.message, true); }
+  $("#mSignIn").disabled = false;
+}
+$("#mSignIn").onclick = mSignIn;
+$("#mPass").onkeydown = e => { if (e.key === "Enter") mSignIn(); };
 
-            if (isDir) {
-              html += `<div class="folder" onclick="toggleFolder(this)" style="padding-left:${indent * 12}px;">
-                <span class="file-tree-indicator"></span>${name}
-                <div class="file-tree" style="display:none;padding-left:${(indent+1) * 12}px;"></div>
-              </div>`;
-              if (item.content && item.content.length > 0) {
-                const decoded = atob(item.content);
-                const children = JSON.parse(decoded);
-                buildTree(children, indent + 1);
-              }
-            } else {
-              const icon = ext === "json" ? "code" :
-                           ext === "png" || ext === "jpg" || ext === "jpeg" || ext === "gif" ? "image" :
-                           ext === "js" ? "code" : "description";
-              html += `<div class="file" onclick="viewFile('${item.path}')" style="padding-left:${indent * 12}px;color:${hasExt ? "var(--ink)" : "var(--muted)"};">
-                <span style="margin-right:4px;">${icon}</span>${name}
-              </div>`;
-            }
-          });
-        };
-        buildTree(contents);
-        $("#fileTree").innerHTML = html;
-      } catch (e) {
-        $("#fileTree").innerHTML = `<span style='color:var(--red)'>Error loading files: ${e.message}</span>`;
-      }
-    }
+function startMessages() {
+  if (!CC.databaseURL || !CC.apiKey) { $("#mLogin").classList.remove("hidden"); $("#mWrap").classList.add("hidden"); mSetNote("Live chat is not set up yet. Add your Firebase databaseURL and apiKey to chat-config.js (see CHAT-SETUP.md).", true); $("#mSignIn").disabled = true; return; }
+  if (msgsStarted) { renderMsgs(); return; }
+  if (fb && fb.refreshToken) { if (fb.email) $("#mEmail").value = fb.email; refreshToken().then(enterMessages).catch(() => { $("#mLogin").classList.remove("hidden"); }); }
+}
+function enterMessages() {
+  msgsStarted = true; $("#mLogin").classList.add("hidden"); $("#mWrap").classList.remove("hidden"); openStream();
+}
+function openStream() {
+  if (es) es.close(); tree = {};
+  es = new EventSource(DB + "/chats.json?auth=" + encodeURIComponent(fb.idToken));
+  const onEv = merge => e => {
+    let d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    tree = setPath(tree, d.path, d.data, merge); onChange();
+  };
+  es.addEventListener("put", onEv(false)); es.addEventListener("patch", onEv(true));
+  es.addEventListener("auth_revoked", () => { refreshToken().then(openStream).catch(() => { signOutMsgs("Session expired. Please sign in again."); }); });
+  es.onopen = () => { $("#mStatus").textContent = "Connected as " + (fb.email || "seller") + ". Waiting for customer messages…"; $("#mStatus").style.color = ""; };
+  es.onerror = () => { $("#mStatus").textContent = "Cannot reach the database. Check databaseURL in chat-config.js and your internet."; $("#mStatus").style.color = "var(--red)"; };
+  es.addEventListener("cancel", () => { signOutMsgs("Access denied: your Firebase rules do not allow " + (fb && fb.email || "this email") + ". The email in the rules must match your login email exactly, and the rules must be published."); });
+}
+function signOutMsgs(note) {
+  if (es) es.close(); msgsStarted = false; fb = null; try { localStorage.removeItem("shopChatAuth"); } catch (e) {}
+  $("#mWrap").classList.add("hidden"); $("#mLogin").classList.remove("hidden"); mSetNote(note || "Signed out.", !!note);
+}
+function setPath(obj, path, val, merge) {
+  const parts = path.split("/").filter(Boolean);
+  if (!parts.length) return merge ? Object.assign(obj || {}, val || {}) : (val || {});
+  let o = obj; for (let i = 0; i < parts.length - 1; i++) { if (typeof o[parts[i]] !== "object" || !o[parts[i]]) o[parts[i]] = {}; o = o[parts[i]]; }
+  const k = parts[parts.length - 1];
+  if (merge) o[k] = Object.assign(o[k] || {}, val || {}); else if (val === null) delete o[k]; else o[k] = val;
+  return obj;
+}
+const metaOf = id => (tree[id] && tree[id].meta) || {};
+const isUnread = id => { const m = metaOf(id); return m.lastFrom === "user" && (m.last || 0) > (seen[id] || 0); };
+const unreadTotal = () => Object.keys(tree).filter(isUnread).length;
+let lastNotified = 0;
+function onChange() {
+  const ids = Object.keys(tree), newest = ids.reduce((m, id) => Math.max(m, metaOf(id).lastFrom === "user" ? (metaOf(id).last || 0) : 0), 0);
+  if (!firstLoad && newest > lastNotified) beep();
+  lastNotified = Math.max(lastNotified, newest); firstLoad = false;
+  renderMsgs();
+}
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value = 880; g.gain.setValueAtTime(.15, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .4); o.start(); o.stop(a.currentTime + .4); } catch (e) {} }
+const fmtT = t => { if (!t) return ""; const d = new Date(t), n = new Date(); return d.toDateString() === n.toDateString() ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString("en-GB"); };
 
-    window.toggleFolder = function(el) {
-      const tree = el.nextElementSibling;
-      const indicator = el.querySelector(".file-tree-indicator");
-      if (tree.style.display === "none") {
-        tree.style.display = "block";
-        if (indicator) indicator.style.transform = "rotate(90deg)";
-      } else {
-        tree.style.display = "none";
-        if (indicator) indicator.style.transform = "rotate(0deg)";
-      }
-    };
+function renderMsgs() {
+  if (selChat && tree[selChat] && !$("#msgPanel").classList.contains("hidden") && (seen[selChat] || 0) < (metaOf(selChat).last || 0)) { seen[selChat] = metaOf(selChat).last; saveSeen(); }
+  const u = unreadTotal(), dot = $("#msgDot");
+  dot.textContent = u; dot.classList.toggle("hidden", !u);
+  document.title = (u ? "(" + u + ") " : "") + baseTitle;
+  if (!msgsStarted) return;
+  const list = $("#mList"), had = list.parentNode.scrollTop; list.replaceChildren();
+  const ids = Object.keys(tree).filter(id => tree[id] && tree[id].msgs).sort((a, b) => (metaOf(b).last || 0) - (metaOf(a).last || 0));
+  if (!ids.length) list.append(mel("p", "mempty", "No customer messages yet."));
+  ids.forEach(id => {
+    const m = metaOf(id), b = mel("button", "mi" + (id === selChat ? " sel" : "") + (isUnread(id) ? " unread" : "")); b.type = "button";
+    const t = mel("b"); t.append(mel("span", "n", (m.kind === "order" ? "🛒 " : "") + (m.name ? m.name + " · " : "") + (m.title || "Chat")), mel("span", "tm", fmtT(m.last)));
+    b.append(t, mel("small", "", (m.lastFrom === "admin" ? "You: " : "") + (m.lastText || "")));
+    b.onclick = () => { selChat = id; seen[id] = Date.now() > (m.last || 0) ? Date.now() : (m.last || 0); saveSeen(); $("#mWrap").classList.add("open"); renderMsgs(); };
+    list.append(b);
+  });
+  list.parentNode.scrollTop = had;
+  drawPane();
+}
+let paneFor = null, draft = {};
+function drawPane() {
+  const pane = $("#mPane"), id = selChat;
+  if (!id || !tree[id]) { paneFor = null; pane.replaceChildren(mel("p", "mempty", "Select a chat to read and reply.")); return; }
+  const m = metaOf(id), had = pane.contains(document.activeElement) && document.activeElement.tagName === "INPUT";
+  const msgs = Object.keys(tree[id].msgs || {}).map(k => Object.assign({ k }, tree[id].msgs[k])).filter(x => x && (x.text || x.img)).sort((a, b) => (a.t || 0) - (b.t || 0));
+  if (!$("#msgPanel").classList.contains("hidden") && (seen[id] || 0) < (m.last || 0)) { seen[id] = m.last; saveSeen(); }
+  const top = mel("div", "mtop"), back = mel("button", "btn mback", "‹"), t = mel("div", "t");
+  back.type = "button"; back.onclick = () => { selChat = null; $("#mWrap").classList.remove("open"); renderMsgs(); };
+  t.append(mel("b", "", (m.name ? m.name + " · " : "") + (m.title || "Chat")), mel("small", "", m.sub || ""));
+  const del = mel("button", "btn danger", "Delete"); del.type = "button";
+  del.onclick = async () => { if (!confirm("Delete this whole conversation for good?")) return; try { await fetch(DB + "/chats/" + id + ".json?auth=" + encodeURIComponent(fb.idToken), { method: "DELETE" }); selChat = null; $("#mWrap").classList.remove("open"); } catch (e) { say("Could not delete", "err", 3000); } };
+  top.append(back, t, del);
+  const box = mel("div", "mmsgs");
+  msgs.forEach(x => { const d = mel("div", "bub" + (x.from === "admin" ? " me" : ""), x.text); if (typeof x.img === "string" && x.img.slice(0, 11) === "data:image/") { const im = mel("img"); im.src = x.img; im.alt = "Photo"; im.style.cssText = "display:block;max-width:100%;max-height:300px;border-radius:8px;margin-top:" + (x.text ? "6px" : "0") + ";cursor:zoom-in"; im.onclick = () => window.open(x.img, "_blank"); d.append(im); } d.append(mel("small", "", fmtT(x.t))); box.append(d); });
+  const form = mel("form", "msend"), inp = mel("input"), go = mel("button", "btn primary", "Reply");
+  inp.placeholder = "Type your reply"; inp.setAttribute("aria-label", "Reply"); go.type = "submit"; inp.value = draft[id] || ""; inp.oninput = () => { draft[id] = inp.value; };
+  form.onsubmit = async e => {
+    e.preventDefault(); const text = inp.value.trim(); if (!text) return; go.disabled = true;
+    const now = Date.now(), k = now.toString(36) + Math.random().toString(36).slice(2, 7), au = "?auth=" + encodeURIComponent(fb.idToken);
+    try {
+      let r = await fetch(DB + "/chats/" + id + "/msgs/" + k + ".json" + au, { method: "PUT", body: JSON.stringify({ from: "admin", text: text.slice(0, 2000), t: now }) });
+      if (!r.ok) throw new Error(r.status);
+      r = await fetch(DB + "/chats/" + id + "/meta.json" + au, { method: "PATCH", body: JSON.stringify({ last: now, lastText: text.slice(0, 120), lastFrom: "admin" }) });
+      if (!r.ok) throw new Error(r.status);
+      draft[id] = ""; seen[id] = now; saveSeen();
+    } catch (err) { say("Reply not sent (" + err.message + "). Check your Firebase rules.", "err", 5000); }
+    go.disabled = false;
+  };
+  form.append(inp, go);
+  pane.replaceChildren(top, box, form); box.scrollTop = box.scrollHeight;
+  if (had || paneFor !== id) inp.focus(); paneFor = id;
+}
 
-    window.viewFile = async function(path) {
-      currentFilePath = path;
-      try {
-        const f = await getFile(path);
-        if (!f) return alert("File not found: " + path);
-
-        const content = b64decode(f.content);
-        if (path.endsWith(".json")) {
-          try {
-            const parsed = JSON.parse(content);
-            $("#codeEditor").value = JSON.stringify(parsed, null, 2);
-            showPanel("codePanel");
-          } catch (e) {
-            $("#codeEditor").value = content;
-            showPanel("codePanel");
-            $("#codeHint").textContent = "Not valid JSON - showing raw content";
-          }
-        } else {
-          $("#codeEditor").value = content;
-          showPanel("codePanel");
-          $("#codeHint").textContent = `File: ${path} (${content.length} chars)`;
-        }
-      } catch (e) {
-        alert("Error loading file: " + e.message);
-      }
-    };
-
-    // ==========================================
-    // CODE EDITOR - SAVE
-    // ==========================================
-    $("#saveCode").onclick = async () => {
-      const content = $("#codeEditor").value;
-      try {
-        // Try to parse as JSON first
-        const parsed = JSON.parse(content);
-        const b64 = b64encode(JSON.stringify(parsed, null, 2) + "\n");
-        await gh("/contents/products.json", {
-          method: "PUT",
-          body: JSON.stringify({
-            message: "Update products.json via Advanced Mode",
-            content: b64,
-            encoding: "base64"
-          })
-        });
-        say("products.json saved!", "ok", 3000);
-        loadFileTree();
-        hidePanel("codePanel");
-      } catch (e) {
-        // If not valid JSON, treat as text file
-        try {
-          const b64 = b64encode(content);
-          await gh("/products.txt", {
-            method: "PUT",
-            body: JSON.stringify({
-              message: "Update products.txt via Advanced Mode",
-              content: b64,
-              encoding: "base64"
-            }, allow404: true)
-          });
-          say("File saved!", "ok", 3000);
-        } catch (err) {
-          say("Error saving file: " + err.message, "err", 3000);
-        }
-      }
-    };
-
-    $("#reloadCode").onclick = () => {
-      if (currentFilePath) viewFile(currentFilePath);
-    };
-
-    // ==========================================
-    // IMAGE MANAGER
-    // ==========================================
-    async function loadImageGallery() {
-      try {
-        const contents = await gh("/contents/");
-        let images = [];
-        if (contents) {
-          const buildGallery = (items) => {
-            items.forEach(item => {
-              if (item.type === "file") {
-                const ext = item.name.split(".").pop().toLowerCase();
-                if (ext === "png" || ext === "jpg" || ext === "jpeg" || ext === "gif" || ext === "webp") {
-                  images.push(item.name);
-                }
-              }
-              if (item.type === "dir" && item.path.includes("images/")) {
-                buildGallery(item.content ? JSON.parse(atob(item.content)) : []);
-              }
-            });
-          };
-          buildGallery(contents);
-        }
-
-        const gallery = $("#imageGallery");
-        gallery.innerHTML = "";
-        if (images.length === 0) {
-          gallery.innerHTML = "<p class='hint' style='grid-column:1/-1;text-align:center;color:var(--muted)'>No images found</p>";
-          return;
-        }
-
-        images.forEach(imgName => {
-          const div = document.createElement("div");
-          div.className = "item" style="border-color:#e2e8f0;";
-          div.innerHTML = `<div class="thumb"><img src="../images/${imgName}" alt="${imgName}" onerror="this.style.visibility='hidden'"></div><div class="t"><b>${imgName}</b><small>Click to view</small></div>`;
-          div.querySelector(".thumb img").onclick = () => {
-            const xhr = new XMLHttpRequest();
-            xhr.open("GET", "../images/" + imgName, true);
-            xhr.responseType = "blob";
-            xhr.onload = () => {
-              const url = URL.createObjectURL(xhr.response);
-              window.open(url, "_blank");
-            };
-            xhr.send();
-          };
-          gallery.appendChild(div);
-        });
-      } catch (e) {
-        $("#imageGallery").innerHTML = `<span style='color:var(--red)'>Error loading images: ${e.message}</span>`;
-      }
-    }
-
-    // ==========================================
-    // GIT OPERATIONS
-    // ==========================================
-    async function runGitCommand(cmd) {
-      try {
-        const result = await gh("/repos/" + cfg.owner + "/" + cfg.repo + "/dispatches", {
-          method: "POST",
-          body: JSON.stringify({
-            event_type: "git-command",
-            client_payload: { command: cmd }
-          })
-        });
-        return result;
-      } catch (e) {
-        return { error: e.message };
-      }
-    }
-
-    $("#runGit").onclick = async () => {
-      const cmd = $("#gitCommands").value;
-      if (!cmd) return alert("Enter a git command");
-
-      $("#gitHint").textContent = "Running...";
-      btn = $("#runGit"); btn.disabled = true;
-
-      try {
-        // Use GitHub API dispatch for async git operations
-        const result = await runGitCommand(cmd);
-        if (result && result.status) {
-          $("#gitHint").textContent = "Git dispatch sent - check your repository";
-        } else {
-          $("#gitHint").textContent = "Error: " + (result.error || "Unknown error");
-        }
-      } catch (err) {
-        $("#gitHint").textContent = "Error: " + err.message;
-      }
-
-      btn.disabled = false;
-    };
-
-    // ==========================================
-    // TAB SWITCHING & PANEL MANAGEMENT
-    // ==========================================
-    function showTab(which) {
-      if (which === true) which = "many"; if (which === false) which = "one";
-      $("#tabOne").setAttribute("aria-selected", String(which === "one"));
-      $("#tabMany").setAttribute("aria-selected", String(which === "many"));
-      $("#tabMsg").setAttribute("aria-selected", String(which === "msg"));
-      $("#formPanel").classList.toggle("hidden", which !== "one");
-      $("#bulkPanel").classList.toggle("hidden", which !== "many");
-      $("#msgPanel").classList.toggle("hidden", which !== "msg");
-      if (which === "msg") startMessages();
-    }
-
-    function showPanel(panelId) {
-      ["filesPanel", "codePanel", "imagesPanel", "gitPanel"].forEach(p => $(`#${p}`).classList.remove("active"));
-      $(`#${panelId}`).classList.add("active");
-    }
-
-    function hidePanel(panelId) {
-      $(`#${panelId}`).classList.remove("active");
-    }
-
-    // Cycle through panels when advanced mode is toggled
-    let currentAdvPanel = "filesPanel";
-    $(".sidebar-nav a").onclick = (e) => {
-      e.preventDefault();
-      const panel = e.target.parentElement.dataset.panel;
-      currentAdvPanel = panel;
-      loadPanelContent(panel);
-    };
-
-    async function loadPanelContent(panel) {
-      switch(panel) {
-        case "files": loadFileTree(); break;
-        case "code":
-          if (data) {
-            $("#codeEditor").value = JSON.stringify(data, null, 2);
-            showPanel("codePanel");
-          } else {
-            $("#codeEditor").value = "{}";
-            showPanel("codePanel");
-          }
-          break;
-        case "images": loadImageGallery(); break;
-        case "git": showPanel("gitPanel"); break;
-      }
-    }
-
-    // ==========================================
-    // INITIALIZATION
-    // ==========================================
-    (function init() {
-      const g = guessRepo();
-      $("#owner").value = g.owner; $("#repo").value = g.repo;
-      try { cfg = JSON.parse(localStorage.getItem("shopAdminCfg") || "null"); } catch (e) { cfg = null; }
-      if (cfg && cfg.token) {
-        $("#owner").value = cfg.owner; $("#repo").value = cfg.repo; $("#branch").value = cfg.branch;
-        enter();
-      }
-      // Set initial tab
-      showTab("one");
-    })();
-  </script>
+/* ---------- start ---------- */
+(function init() {
+  const g = guessRepo();
+  $("#owner").value = g.owner; $("#repo").value = g.repo;
+  try { cfg = JSON.parse(localStorage.getItem("shopAdminCfg") || "null"); } catch (e) { cfg = null; }
+  if (cfg && cfg.token) { $("#owner").value = cfg.owner; $("#repo").value = cfg.repo; $("#branch").value = cfg.branch; enter(); }
+})();
+</script>
 </body>
 </html>
