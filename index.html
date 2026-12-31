@@ -195,7 +195,7 @@ input::placeholder,textarea::placeholder{color:#64748B}
 .card .vlink{display:block;padding:.3rem .5rem!important;font-size:.72rem!important;border-radius:999px;text-align:center;min-height:0!important}
 }
 </style>
-</head>
+<style>html .hero{min-height:0!important;padding:104px 0 26px!important}html .hero h1{font-size:clamp(2rem,4.2vw,3.1rem)!important;line-height:1.08!important}html .hero-inner>div>p{margin:12px 0 14px!important;font-size:1rem!important;line-height:1.55!important}html .hero-inner{gap:28px!important;align-items:center!important}html .hero-aside{padding:16px!important;transform:none!important}html .hero-aside .circuit img{aspect-ratio:16/9!important;max-height:210px!important;object-fit:cover!important}html .hero-stats{margin-top:18px!important;padding:12px 16px!important}html .hero-cta{margin-top:14px!important}html .cta{padding:.75rem 1.2rem!important}html .trust-strip{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;text-align:center;margin:0 auto 18px;padding:9px 16px;border:1px solid rgba(45,212,191,.45);border-radius:999px;background:rgba(8,20,38,.72);color:#D7F7F2;font-size:.86rem;font-weight:650}html[data-theme=light] .trust-strip{background:#E8FFFB;color:#073B3A;border-color:rgba(13,148,136,.4)}html .perks{margin-top:16px!important}html .perk{padding:16px 20px!important}html .perk i{width:42px!important;height:42px!important;font-size:1.15rem!important}html .band{margin:16px 0 0!important;padding:10px 0!important}html .band span{font-size:clamp(1.15rem,2.6vw,1.7rem)!important}html main#shop{padding:26px 0 36px!important}html .section-head h2,html .mini-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem)!important}html .mini-head{margin:36px 0 16px!important}html .how,html .yt,html .big-cta{margin-top:40px!important}html .big-cta-in{padding:36px!important}html footer{margin-top:40px!important;padding-top:36px!important}html #grid .card .price{position:static!important;display:inline-block!important;align-self:flex-start;margin:8px 0 2px!important}html #grid .card .name{min-height:0!important}html #grid .card .name::before{content:"Available to order";display:block;width:fit-content;margin:0 0 7px;padding:3px 9px;border-radius:999px;background:rgba(45,212,191,.16);border:1px solid rgba(45,212,191,.5);color:var(--acc);font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}html .cat-tiles i{display:none!important}html .sticky-tools{position:sticky;top:92px;z-index:7;background:var(--bg);padding:10px 0 12px;margin:14px 0 6px;border-bottom:1px solid var(--line)}html .sticky-tools .search{max-width:none!important;margin:0 0 10px!important}html .sticky-tools .chips{margin:0!important}@media(max-width:850px){html .hero{padding:92px 0 20px!important}html .hero h1{font-size:clamp(1.9rem,8vw,2.5rem)!important}html .trust-strip{border-radius:16px;font-size:.8rem;margin-bottom:14px}html .sticky-tools{top:80px}html .hero-stats{padding:10px 12px!important}}</style></head>
 <body>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>💬 Chat with the seller before you order</span><span>🛒 Orders go straight to the seller in chat</span><span>⚡ Boards · Sensors · Displays · Power</span><span>🔌 New parts added regularly</span><span>💬 Chat with the seller before you order</span><span>🛒 Orders go straight to the seller in chat</span><span>⚡ Boards · Sensors · Displays · Power</span><span>🔌 New parts added regularly</span></div></div>
 <header class="site-header">
@@ -213,7 +213,7 @@ input::placeholder,textarea::placeholder{color:#64748B}
 </div>
 </div>
 </header>
-<section class="hero">
+<section class="hero"><div class="wrap trust-strip">Seller in Multan · Order in chat · No account needed · Ask about delivery &amp; payment before ordering</div>
 <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span>
 <div class="wrap hero-inner">
 <div>
@@ -418,7 +418,7 @@ function drawStats() {
 function drawChips() {
   const box = $("#chips"); box.replaceChildren();
   ["All", ...new Set(products.map(p => p.cat))].forEach(c => {
-    const b = el("button", "chip", (c === "All" ? "✨" : catIcon(c)) + " " + c);
+    const b = el("button", "chip", c);
     b.setAttribute("aria-pressed", String(c === cat));
     b.onclick = () => { cat = c; drawChips(); drawGrid(); };
     box.append(b);
@@ -883,5 +883,5 @@ if(c&&h)c.addEventListener('click',function(){h.click()});
 function sync(){var d=h.getAttribute("data-theme")!=="light";b.textContent=d?"☀":"☾";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode")}
 b.addEventListener("click",function(){var d=h.getAttribute("data-theme")!=="light";h.setAttribute("data-theme",d?"light":"dark");try{localStorage.setItem("theme",d?"light":"dark")}catch(e){}sync()});sync()})();
 </script>
-</body>
+<script>(function(){var s=document.querySelector(".hero .search"),c=document.getElementById("chips");if(!s||!c||!c.parentNode)return;var w=document.createElement("div");w.className="sticky-tools";c.parentNode.insertBefore(w,c);w.appendChild(s);w.appendChild(c);})();</script></body>
 </html>
