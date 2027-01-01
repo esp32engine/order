@@ -211,14 +211,42 @@ html .step:after{z-index:0;bottom:-30px;right:10px;opacity:.7}
 html .step b,html .step p,html .step .num{position:relative;z-index:1}
 html #grid .card .cat{margin-bottom:0}
 </style>
+<style>
+html .nav-actions .action-btn:not(.yt){background:#13291F!important;border:1px solid #2B5A45!important;color:#E6F4EC!important;box-shadow:none!important}
+html .nav-actions .action-btn:not(.yt):hover{background:#1B3A2C!important;border-color:#3FA06B!important}
+html .nav-actions .action-btn.primary{background:#13291F!important;border-color:#2B5A45!important;color:#E6F4EC!important}
+html .nav-actions #openCart .badge,html .nav-actions #openList .badge{background:#22C55E!important;color:#04150A!important}
+html .nav-actions .action-btn.yt{background:#13291F!important;border:1px solid #2B5A45!important}
+</style>
+<style>html .nav-actions #openCart{border-color:#2B5A45!important}</style>
+<style>
+html .nav-actions .action-btn:not(.yt){background:linear-gradient(135deg,#1E90FF,#00C2FF)!important;border:1px solid #38BDF8!important;color:#FFFFFF!important;box-shadow:0 4px 14px rgba(0,160,255,.25)!important}
+html .nav-actions .action-btn:not(.yt):hover{filter:brightness(1.08)!important;border-color:#7DD3FC!important}
+html .nav-actions .action-btn.primary,html .nav-actions #openCart{background:linear-gradient(135deg,#1E90FF,#00C2FF)!important;border-color:#38BDF8!important;color:#FFFFFF!important}
+html .nav-actions #openCart .badge,html .nav-actions #openList .badge{background:#FFFFFF!important;color:#0369A1!important}
+html .nav-actions .action-btn.yt{background:linear-gradient(135deg,#1E90FF,#00C2FF)!important;border:1px solid #38BDF8!important}
+</style>
+<style>
+html .site-header{background:linear-gradient(135deg,#0B4F9C,#0A7FD1 60%,#00A8E8)!important;border-bottom:1px solid #38BDF8!important;box-shadow:0 6px 24px rgba(0,120,220,.25)!important}
+html .site-header .wrap{background:transparent!important}
+html .site-header .main-nav{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.25)!important}
+html .site-header .main-nav a{color:#FFFFFF!important}
+html .site-header .main-nav a.active,html .site-header .main-nav a[aria-current="page"]{color:#FFFFFF!important;background:rgba(255,255,255,.2)!important}
+html .site-header .header-search,html .site-header .header-search input{background:rgba(255,255,255,.15)!important;border-color:rgba(255,255,255,.35)!important;color:#FFFFFF!important}
+html .site-header .header-search input::placeholder{color:rgba(255,255,255,.75)!important}
+html .site-header .brand span,html .site-header .brand small{color:#FFFFFF!important}
+</style>
+<style>
+html .brand{background:#FFFFFF;border-radius:12px;padding:6px 10px;display:inline-flex;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+html .brand .main-logo{height:44px;width:auto;display:block}
+</style>
 </head>
 <body>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>💬 Chat with the seller before you order</span><span>🛒 Orders go straight to the seller in chat</span><span>⚡ Boards · Sensors · Displays · Power</span><span>🔌 New parts added regularly</span><span>💬 Chat with the seller before you order</span><span>🛒 Orders go straight to the seller in chat</span><span>⚡ Boards · Sensors · Displays · Power</span><span>🔌 New parts added regularly</span></div></div>
 <header class="site-header">
 <div class="wrap">
 <a class="brand" href="https://esp32engine.com/" aria-label="ESP32 Engine home">
-<span class="brand-mark">E</span>
-<span>ESP32 Engine<small>LEARN · BUILD · EXPLORE</small></span>
+<img class="main-logo" src="images/esp32engine-logo-header.webp" width="264" height="112" alt="ESP32 Engine">
 </a>
 <div class="nav-actions">
 <button class="action-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button>
@@ -901,6 +929,6 @@ if(c&&h)c.addEventListener('click',function(){h.click()});
 function sync(){var d=h.getAttribute("data-theme")!=="light";b.textContent=d?"☀":"☾";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode")}
 b.addEventListener("click",function(){var d=h.getAttribute("data-theme")!=="light";h.setAttribute("data-theme",d?"light":"dark");try{localStorage.setItem("theme",d?"light":"dark")}catch(e){}sync()});sync()})();
 </script>
-<script>(function(){var s=document.querySelector(".hero .search"),c=document.getElementById("chips");if(!s||!c||!c.parentNode)return;var w=document.createElement("div");w.className="sticky-tools";c.parentNode.insertBefore(w,c);w.appendChild(s);w.appendChild(c);})();</script><script>(function(){var b=document.querySelector('.brand');if(b)b.innerHTML='<img class="main-logo" src="https://esp32engine.com/assets/visuals/brand/esp32engine-logo-header.webp" alt="ESP32 Engine">';var nav=document.querySelector('.main-nav'),h=document.querySelector('.site-header');if(nav&&h){var f=document.createElement('form');f.className='header-search';f.innerHTML='<input type="search" placeholder="Search projects, guides, components..." aria-label="Search projects, guides and components"><button type="submit" aria-label="Search">⌕</button>';nav.after(f);var inp=f.querySelector('input');function sync(){var q=document.getElementById('q');if(q){q.value=inp.value;q.dispatchEvent(new Event('input',{bubbles:true}));}}inp.addEventListener('input',sync);f.addEventListener('submit',function(e){e.preventDefault();sync();var s=document.getElementById('shop');if(s)s.scrollIntoView({behavior:'smooth'});});}})();</script><script>(function(){var b=document.getElementById("hsBtn");if(!b)return;b.addEventListener("click",function(){var i=document.querySelector(".header-search input");if(i){i.focus();i.scrollIntoView({behavior:"smooth",block:"center"})}})})();</script>
+<script>(function(){var s=document.querySelector(".hero .search"),c=document.getElementById("chips");if(!s||!c||!c.parentNode)return;var w=document.createElement("div");w.className="sticky-tools";c.parentNode.insertBefore(w,c);w.appendChild(s);w.appendChild(c);})();</script><script>(function(){var b=document.querySelector('.brand');if(b)b.innerHTML='<img class="main-logo" src="images/esp32engine-logo-header.webp" alt="ESP32 Engine">';var nav=document.querySelector('.main-nav'),h=document.querySelector('.site-header');if(nav&&h){var f=document.createElement('form');f.className='header-search';f.innerHTML='<input type="search" placeholder="Search projects, guides, components..." aria-label="Search projects, guides and components"><button type="submit" aria-label="Search">⌕</button>';nav.after(f);var inp=f.querySelector('input');function sync(){var q=document.getElementById('q');if(q){q.value=inp.value;q.dispatchEvent(new Event('input',{bubbles:true}));}}inp.addEventListener('input',sync);f.addEventListener('submit',function(e){e.preventDefault();sync();var s=document.getElementById('shop');if(s)s.scrollIntoView({behavior:'smooth'});});}})();</script><script>(function(){var b=document.getElementById("hsBtn");if(!b)return;b.addEventListener("click",function(){var i=document.querySelector(".header-search input");if(i){i.focus();i.scrollIntoView({behavior:"smooth",block:"center"})}})})();</script>
 </body>
 </html>
