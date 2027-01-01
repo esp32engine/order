@@ -356,15 +356,16 @@ html .card .btn:disabled{opacity:.55!important;cursor:not-allowed!important;tran
 <a class="cta" href="https://www.youtube.com/@esp32-engine-projects" target="_blank" rel="noopener">Visit our YouTube channel ↗</a>
 </div>
 </section>
-<section class="wrap big-cta" aria-label="Ask the seller">
+<section class="wrap big-cta" aria-label="Feedback">
 <div class="big-cta-in">
 <div>
-<div class="eyebrow">Need help choosing?</div>
-<h2>Can’t find a part? <span>Just ask.</span></h2>
-<p>Tell the seller what you’re building and get the right components, price and availability in minutes.</p>
+<div class="eyebrow">Feedback</div>
+<h2>Help us make the site better. <span>Tell us here.</span></h2>
+<p>If you think any part of the site needs fixing or improvement, tell us here. You can also leave a review.</p>
 </div>
 <div class="big-cta-btns">
-<button class="cta" type="button" id="ctaChat">💬 Chat with the seller</button>
+<button class="cta" type="button" id="fbImprove">💡 Suggest an improvement</button>
+<button class="cta ghost" type="button" id="fbReview">⭐ Leave a review</button>
 </div>
 </div>
 </section>
@@ -640,6 +641,8 @@ $("#toTop").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { closeAll(); lgBg.classList.remove("open"); } });
 
 function info(id) {
+  if (id === "fb-improvement") return { title: "Improvement", sub: "Site improvement suggestion", prod: null };
+  if (id === "fb-review") return { title: "Review", sub: "Customer review", prod: null };
   const p = byId.get(String(id));
   if (p) return { title: p.name, sub: (p.price > 0 ? rs(p.price) + " · " : "") + p.seller, prod: p };
   return { title: "Order " + new Date(+String(id).slice(6)).toLocaleDateString(), sub: "Order sent to the shop", prod: null };
@@ -958,5 +961,6 @@ function sync(){var d=h.getAttribute("data-theme")!=="light";b.textContent=d?"�
 b.addEventListener("click",function(){var d=h.getAttribute("data-theme")!=="light";h.setAttribute("data-theme",d?"light":"dark");try{localStorage.setItem("theme",d?"light":"dark")}catch(e){}sync()});sync()})();
 </script>
 <script>(function(){var s=document.querySelector(".hero .search"),c=document.getElementById("chips");if(!s||!c||!c.parentNode)return;var w=document.createElement("div");w.className="sticky-tools";c.parentNode.insertBefore(w,c);w.appendChild(s);w.appendChild(c);})();</script><script>(function(){var b=document.querySelector('.brand');if(b)b.innerHTML='<img class="main-logo" src="images/esp32engine-logo-header.webp" alt="ESP32 Engine">';var nav=document.querySelector('.main-nav'),h=document.querySelector('.site-header');if(nav&&h){var f=document.createElement('form');f.className='header-search';f.innerHTML='<input type="search" placeholder="Search projects, guides, components..." aria-label="Search projects, guides and components"><button type="submit" aria-label="Search">⌕</button>';nav.after(f);var inp=f.querySelector('input');function sync(){var q=document.getElementById('q');if(q){q.value=inp.value;q.dispatchEvent(new Event('input',{bubbles:true}));}}inp.addEventListener('input',sync);f.addEventListener('submit',function(e){e.preventDefault();sync();var s=document.getElementById('shop');if(s)s.scrollIntoView({behavior:'smooth'});});}})();</script><script>(function(){var b=document.getElementById("hsBtn");if(!b)return;b.addEventListener("click",function(){var i=document.querySelector(".header-search input");if(i){i.focus();i.scrollIntoView({behavior:"smooth",block:"center"})}})})();</script>
+<script>(function(){var a=document.getElementById("fbImprove"),b=document.getElementById("fbReview");if(a)a.addEventListener("click",function(){if(typeof openInbox==="function")openInbox("fb-improvement")});if(b)b.addEventListener("click",function(){if(typeof openInbox==="function")openInbox("fb-review")});})();</script>
 </body>
 </html>
