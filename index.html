@@ -267,6 +267,10 @@ html .hero .hero-aside .pill{z-index:3}
 <style>
 html .hero .hero-aside{height:auto!important;aspect-ratio:1/1!important;width:100%!important;max-width:440px!important;margin-left:auto!important}
 </style>
+<style>
+html .soon-tag{display:inline-block;vertical-align:middle;margin-left:10px;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7DD3FC;background:rgba(14,165,233,.14);border:1px solid rgba(56,189,248,.45);border-radius:999px;padding:5px 11px}
+html .card .btn:disabled{opacity:.55!important;cursor:not-allowed!important;transform:none!important;box-shadow:none!important}
+</style>
 </head>
 <body>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>💬 Chat with the seller before you order</span><span>🛒 Orders go straight to the seller in chat</span><span>⚡ Boards · Sensors · Displays · Power</span><span>🔌 New parts added regularly</span><span>💬 Chat with the seller before you order</span><span>🛒 Orders go straight to the seller in chat</span><span>⚡ Boards · Sensors · Displays · Power</span><span>🔌 New parts added regularly</span></div></div>
@@ -338,7 +342,7 @@ html .hero .hero-aside{height:auto!important;aspect-ratio:1/1!important;width:10
 <div class="grid" id="grid"><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div></div>
 </main>
 <section class="wrap how" aria-label="How it works">
-<div class="mini-head center"><h2>How ordering works</h2><p>Three easy steps, no account needed.</p></div>
+<div class="mini-head center"><h2>How ordering works <span class="soon-tag">Coming soon</span></h2><p>Three easy steps, no account needed.</p></div>
 <div class="steps">
 <div class="step"><span class="num">1</span><b>Find your parts</b><p>Search or browse by category and sort by price.</p></div>
 <div class="step"><span class="num">2</span><b>Chat or add to cart</b><p>Ask the seller a question, or add items to your cart.</p></div>
@@ -443,7 +447,7 @@ function openPreview(p) {
   const chat = el("button", priced ? "btn alt" : "btn", priced ? "Chat with seller" : "Ask for price");
   chat.onclick = () => { closePv(); openThread(p.id); }; row.append(chat);
   if (priced) {
-    const add = el("button", "btn", "Add to cart");
+    const add = el("button", "btn", "Coming soon"); add.disabled = true;
     add.onclick = () => { cart[p.id] = (cart[p.id] || 0) + 1; saveCart(); closePv(); toast(p.name + " added to cart", "View cart", openCart); };
     row.append(add);
   }
@@ -510,7 +514,7 @@ function drawGrid() {
     btn.onclick = () => openThread(p.id);
     const row = el("div", "row"); row.append(btn);
     if (priced) {
-      const add = el("button", "btn", "Add to cart");
+      const add = el("button", "btn", "Coming soon"); add.disabled = true;
       add.onclick = () => { cart[p.id] = (cart[p.id] || 0) + 1; saveCart(); toast(p.name + " added to cart", "View cart", openCart); add.textContent = "Added"; setTimeout(() => add.textContent = "Add to cart", 1000); };
       row.append(add);
     }
