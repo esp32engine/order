@@ -247,8 +247,25 @@ html .site-header .main-nav a:hover{background:rgba(255,255,255,.16)!important;c
 html .site-header .main-nav a.active,html .site-header .main-nav a[aria-current="page"]{background:#FFFFFF!important;color:#0A5FB4!important;box-shadow:0 2px 8px rgba(0,20,60,.22)!important}
 </style>
 <style>
-html .hero .hero-aside{transform:rotate(4deg)!important;transition:transform .35s ease}
-html .hero .hero-aside:hover{transform:rotate(0deg)!important}
+html .hero .hero-aside{transform:rotate(4deg) scale(.85)!important;transition:transform .35s ease}
+html .hero .hero-aside:hover{transform:rotate(0deg) scale(.85)!important}
+</style>
+<style>
+html .hero .hero-aside .circuit img{width:72%!important;max-width:72%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;margin-inline:auto!important;display:block!important}
+</style>
+<style>
+html .hero .hero-aside{padding:0!important;height:470px!important;min-height:0!important;overflow:hidden!important;position:relative!important;border-radius:24px!important;display:block!important;transform:rotate(4deg) scale(.85)!important}
+html .hero .hero-aside:hover{transform:rotate(0deg) scale(.85)!important}
+html .hero .hero-aside .circuit{position:absolute!important;inset:0!important;margin:0!important;height:100%!important;width:100%!important;max-height:none!important;border-radius:0!important;overflow:hidden!important;background:none!important;padding:0!important;line-height:0!important;z-index:0}
+html .hero .hero-aside .circuit img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#0B1626!important}
+
+html .hero .hero-aside strong,html .hero .hero-aside p{position:relative;z-index:2;padding-inline:24px}
+html .hero .hero-aside strong{position:absolute;left:0;right:0;bottom:104px;margin:0;color:#FFFFFF!important}
+html .hero .hero-aside p{position:absolute;left:0;right:0;bottom:24px;margin:0;color:#D6E6F0!important;line-height:1.5!important}
+html .hero .hero-aside .pill{z-index:3}
+</style>
+<style>
+html .hero .hero-aside{height:auto!important;aspect-ratio:1/1!important;width:100%!important;max-width:440px!important;margin-left:auto!important}
 </style>
 </head>
 <body>
@@ -285,8 +302,6 @@ html .hero .hero-aside:hover{transform:rotate(0deg)!important}
 <aside class="hero-aside">
 <span class="pill p1" aria-hidden="true">📡 Wi-Fi</span><span class="pill p2" aria-hidden="true">🌡️ Sensors</span><span class="pill p3" aria-hidden="true">🔋 Power</span>
 <div class="circuit"><img src="images/hero-circuit.webp" width="554" height="554" alt="ESP32 development board held in a hand" fetchpriority="high" decoding="async"></div>
-<strong>Build something real.</strong>
-<p>Choose components for your next electronics experiment, prototype or ESP32 project.</p>
 </aside>
 </div>
 <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C240 74 480 4 720 28s480 24 720-6V60H0z" fill="#fff"/></svg>
